@@ -1,0 +1,148 @@
+# vector-lite: what the benchmark found to fix
+
+Notes from benchmarking `thakladd/vector-lite` **v0.5.1** (file and line references are to that version, as installed in `vendor/thakladd/vector-lite`). Ordered by how much they matter. Each entry says what happens, where, a suggested fix, and how the benchmark shows it.
+
+The "before" numbers are the runs listed at the bottom; after the fixes, rerun the vector-lite part and compare (see *Rerunning after the fixes*).
+
+---
+
+## Bugs
+
+### 1. `filterByClosestClusters()` filters on a column that does not exist, and returns nothing
+
+- **Where:** `src/QueryBuilders/VectorLiteQueryBuilder.php:249`, in `searchClusters()`:
+  ```php
+  $clusterModel = $resolvedModel->getClusterModel();
+  $this->whereIn($clusterModel->getClusterForeignKey(), $ids);
+  ```
+  `getClusterForeignKey()` is asked of the *cluster* model, so for `Document` it returns `document_cluster_cluster_id` instead of `document_cluster_id`.
+- **Effect:** SQLite treats an unknown double-quoted identifier as a string literal, so the query does not fail: it compares the string `'document_cluster_cluster_id'` with the ids and silently returns **zero rows**. Every clustered search through the documented API is empty.
+- **Fix:** `$this->whereIn($resolvedModel->getClusterForeignKey(), $ids);` (and a test that a clustered `bestByVector()` returns rows).
+- **Benchmark:** `VectorLiteStore::query()` works around it with `getBestClustersByVector()` + `whereIn('document_cluster_id', ...)`. After the fix, switch the store back to `filterByClosestClusters($clusters)` so it measures the real API.
+
+### 2. Searching clusters with a model excludes the cluster whose id equals the model's id
+
+- **Where:** `getBestClustersByVector($vector, $amount, $excludeInputModel = true)` (`VectorLiteQueryBuilder.php:262`) and `searchClusters()` (line 243, via `searchBestByVector($vector, $limit)` with the default `$excludeInputModel = true`). With a `VectorModel` as `$vector`, `resolveVector()` (line 60) calls `withoutModels($vector)` **on the cluster query**.
+- **Effect:** `similar` for document #42 drops cluster #42 from the candidates, whatever it contains, which can be exactly the cluster the document is in. Results quietly get worse for some documents.
+- **Fix:** cluster lookups should never exclude the input model: pass `false` from `searchClusters()` and default `getBestClustersByVector()`'s `$excludeInputModel` to `false` (or remove it).
+- **Benchmark:** the store passes `VectorLite::vectorToArray($document)` instead of the model to avoid it.
+
+### 3. `findBestVectorMatch()` throws away the SQLite result
+
+- **Where:** `src/Traits/HasVector.php:344`:
+  ```php
+  if ($config->isSqlLite) {
+      ...
+      $query->bestByVector($this, 1)->first();   // no return
+  }
+  ```
+- **Effect:** the SQL query runs, its result is discarded, and the method falls through to the non-SQLite path: it loads every member of the model's own cluster into PHP and searches there. Twice the work, and a different (cluster-only) answer than the SQLite path intends.
+- **Fix:** `return $query->bestByVector($this, 1)->first();`
+
+### 4. With `CACHE_DRIVER` set, every cached similarity writes the whole cache to the Laravel cache
+
+- **Where:** `src/VectorLite.php:701` and `:735`, inside `cosineSimilarityBinaryCache()` / the model variant:
+  ```php
+  if (isset(self::$driver) && self::$driver) {
+      Cache::store(self::$driver)->put('vector-lite-cache', self::$dot, self::$cacheTime);
+  }
+  ```
+  `cache_driver` defaults to `env('CACHE_DRIVER', false)` (`config/vector-lite.php:150`).
+- **Effect:** called **once per row** from SQL. With `use_cached_cosim` on and `CACHE_DRIVER` set (normal in Laravel ≤ 10 apps, e.g. `CACHE_DRIVER=file` or `redis`), a search over 100k rows serializes and writes the ever-growing `$dot` array 100,000 times. Quadratic, and it will look like a hang. Not measured here, because Laravel 11+ uses `CACHE_STORE`, so this app has no `CACHE_DRIVER`.
+- **Fix:** write the cache once at the end of a query or request (e.g. `app()->terminating()`), or drop the cross-request store; and read the key from its own env var (`VECTOR_LITE_CACHE_DRIVER`), not the app's generic `CACHE_DRIVER`.
+
+---
+
+## Performance
+
+### 5. The cluster foreign key has no index on SQLite: clustered search scans the whole table
+
+- **Where:** the migration `vector-lite:cluster` generates (`src/Commands/VectorLiteClusterCommand.php:70`):
+  ```php
+  $table->foreignId('{{foreignColumn}}_id')->nullable()->constrained();
+  ```
+  MySQL indexes a foreign key by itself; **SQLite and Postgres do not**.
+- **Effect:** `WHERE document_cluster_id IN (...)` is a full table scan (`EXPLAIN QUERY PLAN` → `SCAN documents`). The column is added after the 3 KB vector blob, so reading it means walking each row's overflow pages: at 100k, the 620 documents of 3 clusters took **133 ms** to search, against 2.8 ms to pick the clusters. That is about the cost of a brute-force FFI scan of all 100k (173 ms), so clustering buys almost nothing.
+- **Fix:** `$table->foreignId(...)->nullable()->index()->constrained();` in the stub (and a note in the upgrade guide: existing apps should add the index).
+- **Benchmark:** variant `cluster-ffi-idx` is `cluster-ffi` plus exactly that index (runs #26, #27). Compare it with `cluster-ffi` (runs #21, #22).
+
+### 6. Clusters end up much smaller than `clusters_size`, and searching 3 of them finds little
+
+- **Seen:** with `clusters_size = 500`, 100k documents became **1,328 clusters (75 documents on average)**; 10k became 160 (62 on average). Searching the 3 closest clusters therefore covers about 0.2% of the corpus at 100k, and recall@10 was **0.25** (search) / **0.29** (similar).
+- **Why:** `handleFullCluster()` splits by moving the single least-similar member into a new cluster, so clusters are cut long before they are full, and a split never rebalances.
+- **Suggestions:**
+  - choose the number of clusters to search from the corpus, not a fixed default (IVFFlat's rule of thumb: probes ≈ √lists, or enough clusters to cover N documents);
+  - optionally a real k-means/centroid rebuild in `rebuildClusters()`.
+- **Benchmark:** the sweeps `clusters:1,3,10,30,100` (runs #22 without the index, #27 with it) give the recall/latency curve.
+
+### 7. Rebuilding clusters is slow and grows faster than linearly
+
+- **Seen:** `rebuildClusters()` took **11.4 s for 10k** and **360 s for 100k**. For comparison, pgvector's HNSW took 26 s and IVFFlat 3 s for 100k.
+- **Why:** one `processCreated()` per row (a COSIM pass over all clusters, plus updates), and every overflowing cluster re-checks all its members against all clusters.
+- **Suggestions:** bulk assignment in memory (load the small vectors once, assign in PHP/FFI, write the FKs and counts in batched updates); a centroid-based rebuild.
+
+### 8. Single inserts into a clustered table have spikes
+
+- **Seen at 100k:** insert p50 0.67 ms without clusters, **4.65 ms** with them (cluster-ffi 2.88 ms), and p99 **44.6 ms** for `cluster`: a split re-checks every member of the cluster.
+- **Suggestion:** fine for most apps, but worth deferring `handleFullCluster()` work (queue, or batch at the end of a transaction).
+
+### 9. Brute force in PHP is about 8× slower than FFI; FFI is off unless you know to enable it
+
+- **Seen at 100k:** search p50 **1,371 ms** in PHP vs **173 ms** with FFI (and pgvector's exact scan 163 ms). At 10k: 141 ms vs ~18 ms.
+- **Suggestions:**
+  - when `VectorLiteFfi::isAvailable()`, use it by default and say so in `vector-lite:status` or the install output;
+  - document `ffi.enable`: its default, `preload`, allows FFI on the CLI but **not in PHP-FPM web requests** unless the code is preloaded, so a web search silently runs the PHP path;
+  - ship the prebuilt `.so` for more platforms (macOS arm64 at least).
+
+### 10. `COSIM_CACHE` grows without limit, and only helps a warm long-running process
+
+- **Seen at 100k:**
+  - `php-cache` (cache emptied between queries, like PHP-FPM) is no faster than plain `php` (1,421 vs 1,371 ms) and peaks at **2 GB**;
+  - `php-cache-warm` (kept, like a queue worker or Octane) is 1,044 ms and peaks at **3.9 GB**.
+- **Why:** `$cache` keeps every unpacked target vector (768 PHP floats ≈ 24 KB per row in PHP arrays) and `$dot` keeps every pair.
+- **Suggestions:**
+  - cap it (LRU or a max entry count);
+  - store unpacked vectors as packed strings and unpack on demand;
+  - with FFI available nothing needs unpacking (the code already skips `$cache` then), so only `$dot` needs a cap;
+  - document that the cache is for repeated queries in long-running processes.
+
+---
+
+## Design
+
+### 11. The SQL functions are registered on the default connection only, and the config is a process-wide snapshot
+
+- **Where:** `VectorLiteServiceProvider::boot()` registers `COSIM`/`COSIM_CACHE` on `DB::connection()` (the default) at boot; `VectorLiteConfig` / `VectorLite::init()` read config once into statics.
+- **Effect:** a `VectorModel` on a non-default SQLite connection gets `no such function: COSIM`, and config changed at runtime (tests, multi-tenant apps, a benchmark switching FFI/cache settings) is ignored. The benchmark has to run every vector-lite variant in its own process with `DB_CONNECTION` pointed at the vector-lite database.
+- **Suggestions:**
+  - register the functions on every SQLite connection when it connects (listen for `Illuminate\Database\Events\ConnectionEstablished`, or wrap the `sqlite` connector), and use the model's own connection;
+  - have `VectorLiteConfig` read live config, or give it a public `refresh()`.
+
+---
+
+## Rerunning after the fixes
+
+1. Point the benchmark at the fixed package, either a released version (`ddev composer update thakladd/vector-lite`) or the local checkout via a Composer path repository:
+   ```json
+   "repositories": [{ "type": "path", "url": "../vector-lite", "options": { "symlink": false } }]
+   ```
+   (The DDEV container must be able to see `../vector-lite`: add it as a mount or copy it in.)
+2. If the fix touches the schema (#5) or clustering (#6, #7), reload: `ddev artisan bench:load vectorlite --fresh`. The new load and index times are recorded too.
+3. In `app/Benchmark/Stores/VectorLiteStore.php`, remove the workarounds for #1 and #2 so the real API is measured.
+4. Run the same vector-lite runs again:
+   ```bash
+   ddev artisan bench:run --backend=vectorlite --label="vector-lite after fixes"
+   ddev artisan bench:run --backend=vectorlite --variant=cluster-ffi --size=10000,100000 --ops=search,filtered --sweep=clusters:1,3,10,30,100 --label="after fixes: clusters searched"
+   ```
+5. Compare with the baseline runs below (the site's Results page takes `?run=ID`; the JSON files in `results/` have every number).
+
+### Baseline (v0.5.1)
+
+| Run | What |
+| --- | --- |
+| #17 | load 100k (bulk insert 56 s, clustering 360 s, 1,328 clusters) |
+| #13 | load 10k (bulk insert 9.5 s, clustering 11.4 s, 160 clusters) |
+| #21 | every vector-lite variant, all sizes, all operations (warm caches) |
+| #22 | `cluster-ffi`, `clusters` sweep 1/3/10/30/100 at 10k and 100k |
+| #26 | `cluster-ffi-idx` (same, with the index from #5), all sizes |
+| #27 | `cluster-ffi-idx`, `clusters` sweep |

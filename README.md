@@ -22,7 +22,7 @@ Every sample is timed end to end from PHP: building the query, the round trip wh
 
 | Backend | Variants | How it is reached |
 | --- | --- | --- |
-| **vector-lite** 0.5 on SQLite | `php` brute force, `php-cache` (COSIM_CACHE, emptied per query like a PHP-FPM request), `php-cache-warm` (cache kept, like a queue worker/Octane), `ffi` (dot product in C through FFI), `cluster` and `cluster-ffi` (search only the closest clusters) | in-process, through the `VectorModel` / query builder API an app would use |
+| **vector-lite** 0.5 on SQLite | `php` brute force, `php-cache` (COSIM_CACHE, emptied per query like a PHP-FPM request), `php-cache-warm` (cache kept, like a queue worker/Octane), `ffi` (dot product in C through FFI), `cluster` and `cluster-ffi` (search only the 3 closest clusters, schema as `vector-lite:cluster` creates it), `cluster-ffi-idx` (the same with an index on `document_cluster_id`) | in-process, through the `VectorModel` / query builder API an app would use |
 | **pgvector** 0.8 on Postgres 17 | `exact` (sequential scan), `hnsw` (m=16, ef_construction=64, ef_search=40), `ivfflat` (lists = rows/1000, probes=10) | TCP to a local container |
 | **Turso / libSQL** (sqld) | `exact` (`vector_distance_cos` scan), `diskann` (`vector_top_k`, float8-compressed, 32 neighbours) | HTTP (Hrana) to a local container |
 | **Pinecone** serverless | `serverless` | HTTPS to Pinecone's cloud |
@@ -107,6 +107,8 @@ Caveats: everything except Pinecone runs on one machine (WSL2 / Docker Desktop h
 ## Findings along the way
 
 - vector-lite 0.5.1's `filterByClosestClusters()` filters on `document_cluster_cluster_id` (it asks the *cluster* model for the foreign key), which SQLite treats as a string literal, so a clustered search returns no rows. The benchmark does the same thing with `getBestClustersByVector()` + `whereIn('document_cluster_id', ...)` until that is fixed.
+- vector-lite's `vector-lite:cluster` migration adds `foreignId('document_cluster_id')->constrained()`. MySQL indexes a foreign key by itself, SQLite does not, so the cluster filter scans the whole table, and because the cluster id is stored after the 3 KB vector, it reads every row's overflow pages: at 100k, searching the 620 documents of 3 clusters took 133 ms, as long as a brute-force scan. The `cluster-ffi-idx` variant is the same search with that index added.
+- Cold caches: at 100k, pgvector HNSW measured 85 ms per search and DiskANN 162 ms when the index was still on disk, against 1.9 ms and 6.3 ms once it was in memory. Every store now reads its table and index once (`pg_prewarm` for Postgres) before measuring, then runs 10 unmeasured warm-up operations.
 - libSQL's DiskANN index with default settings stores full float32 neighbour vectors in every node: ~45-65 ms per indexed row even at 1,000 rows, and gigabytes of replication log. Compressed neighbours make it 5-10× faster.
 
 ## License

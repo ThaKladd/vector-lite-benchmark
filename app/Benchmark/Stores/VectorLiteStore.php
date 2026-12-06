@@ -143,6 +143,14 @@ class VectorLiteStore extends VectorStore
         // measured operation is not a cold read.
         DB::select('select sum(length(vector)) + sum(length(vector_small)) + sum(length(body)) from documents');
         DB::select('select count(*) from document_clusters');
+
+        // Clustered variants: the package's migration leaves document_cluster_id
+        // unindexed on SQLite; cluster_index=1 measures the same search with it.
+        if ((int) $this->param('clusters', 0) > 0) {
+            DB::statement((int) $this->param('cluster_index', 0) === 1
+                ? 'CREATE INDEX IF NOT EXISTS documents_document_cluster_id_index ON documents (document_cluster_id)'
+                : 'DROP INDEX IF EXISTS documents_document_cluster_id_index');
+        }
     }
 
     /**

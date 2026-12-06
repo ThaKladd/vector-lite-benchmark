@@ -105,6 +105,14 @@ return [
                     'env' => ['VECTOR_LITE_USE_CACHED_COSIM' => false, 'VECTOR_LITE_FFI_ENABLED' => true],
                     'params' => ['clusters' => 3],
                 ],
+                // vector-lite:cluster's migration (foreignId()->constrained())
+                // creates no index on SQLite, so the cluster filter scans the
+                // whole table. Same search with that one index added.
+                'cluster-ffi-idx' => [
+                    'label' => 'clustered (C via FFI) + cluster id index',
+                    'env' => ['VECTOR_LITE_USE_CACHED_COSIM' => false, 'VECTOR_LITE_FFI_ENABLED' => true],
+                    'params' => ['clusters' => 3, 'cluster_index' => 1],
+                ],
             ],
         ],
 
