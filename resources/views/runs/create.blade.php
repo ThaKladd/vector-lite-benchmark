@@ -101,7 +101,7 @@
 <form method="post" action="{{ route('runs.store') }}" class="card" data-panel="bench:load" data-command="bench:load">
     @csrf
     <input type="hidden" name="command" value="bench:load">
-    <p>Loads the embedded corpus into each backend at each size and times the bulk insert, then builds and times the indexes: vector-lite clusters, pgvector HNSW + IVFFlat, libSQL DiskANN, and how long Pinecone takes until every vector is counted. Already loaded sizes are skipped unless <em>fresh</em> is ticked.</p>
+    <p>Loads the embedded corpus into each backend at each size and times the bulk insert, then builds and times the indexes: vector-lite clusters, pgvector HNSW + IVFFlat, libSQL DiskANN, Milvus HNSW + IVF_FLAT (each including the time to load the collection into memory), and how long Pinecone takes until every vector is counted. Already loaded sizes are skipped unless <em>fresh</em> is ticked.</p>
     <fieldset>
         <legend>Backends</legend>
         <div class="checks">

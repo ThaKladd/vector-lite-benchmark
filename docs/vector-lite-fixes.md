@@ -64,15 +64,25 @@ The "before" numbers are the runs listed at the bottom; after the fixes, rerun t
   MySQL indexes a foreign key by itself; **SQLite and Postgres do not**.
 - **Effect:** `WHERE document_cluster_id IN (...)` is a full table scan (`EXPLAIN QUERY PLAN` → `SCAN documents`). The column is added after the 3 KB vector blob, so reading it means walking each row's overflow pages: at 100k, the 620 documents of 3 clusters took **133 ms** to search, against 2.8 ms to pick the clusters. That is about the cost of a brute-force FFI scan of all 100k (173 ms), so clustering buys almost nothing.
 - **Fix:** `$table->foreignId(...)->nullable()->index()->constrained();` in the stub (and a note in the upgrade guide: existing apps should add the index).
-- **Benchmark:** variant `cluster-ffi-idx` is `cluster-ffi` plus exactly that index (runs #26, #27). Compare it with `cluster-ffi` (runs #21, #22).
+- **Benchmark:** variant `cluster-ffi-idx` is `cluster-ffi` plus exactly that index (runs #26, #27), compared with `cluster-ffi` (runs #21, #22). At 100k, searching 3 clusters drops from **65 ms to 18.6 ms** (1 cluster: 62 → 15 ms). Two things to look at while fixing it:
+  - at 100 clusters the indexed query is *slower* (124 ms vs 81 ms): it then reads ~7,500 rows scattered through the file by index, and a table scan wins. Another reason to keep the number of clusters searched small and the clusters good (#6);
+  - inserts got slower with the index (p50 2.9 ms → 20 ms at 100k), more than one extra index should cost. Probably a cluster-maintenance query that now picks the index; worth an `EXPLAIN QUERY PLAN` on the queries `processCreated()`/`handleFullCluster()` run.
 
-### 6. Clusters end up much smaller than `clusters_size`, and searching 3 of them finds little
+### 6. Cluster vectors are never centroids, so clustered search has low recall
 
-- **Seen:** with `clusters_size = 500`, 100k documents became **1,328 clusters (75 documents on average)**; 10k became 160 (62 on average). Searching the 3 closest clusters therefore covers about 0.2% of the corpus at 100k, and recall@10 was **0.25** (search) / **0.29** (similar).
-- **Why:** `handleFullCluster()` splits by moving the single least-similar member into a new cluster, so clusters are cut long before they are full, and a split never rebalances.
+- **Seen:**
+  - with `clusters_size = 500`, 100k documents became **1,328 clusters (75 documents on average)**; 10k became 160 (62 on average);
+  - recall@10 at 100k when searching 1 / 3 / 10 / 30 / 100 clusters: **0.15 / 0.25 / 0.37 / 0.52 / 0.73**. Even 100 clusters (~7,500 documents, 7.5% of the corpus) misses a quarter of the true neighbours;
+  - for comparison, pgvector IVFFlat with 100 lists: 3 probes 0.88, 10 probes 0.97, 30 probes 0.997.
+- **Why:**
+  - `createNewCluster()` (`src/VectorLite.php:283`) copies the vector of the document that starts the cluster, and nothing ever updates it. A cluster is represented by one arbitrary member, not the centre of its members, so a query is routed by similarity to that one document;
+  - routing also uses the 64-dimension RPM-reduced vectors, which lose more;
+  - `handleFullCluster()` splits by moving only the single least-similar member into a new cluster (seeded with that outlier), so clusters are cut long before they are full and never rebalance.
 - **Suggestions:**
-  - choose the number of clusters to search from the corpus, not a fixed default (IVFFlat's rule of thumb: probes ≈ √lists, or enough clusters to cover N documents);
-  - optionally a real k-means/centroid rebuild in `rebuildClusters()`.
+  - keep a centroid: the normalized mean of the members, updated incrementally on insert, update and delete (`count` is already kept), or recomputed on split;
+  - route queries with the full vector against centroids (1,328 × 768 dot products is ~1 ms with FFI), or at least recompute the small vector from the centroid;
+  - in `rebuildClusters()`, run a few k-means iterations (k ≈ √N, or N / `clusters_size`) instead of assigning row by row;
+  - choose the number of clusters to search from the corpus, not a fixed default (IVFFlat's rule of thumb: probes ≈ √lists).
 - **Benchmark:** the sweeps `clusters:1,3,10,30,100` (runs #22 without the index, #27 with it) give the recall/latency curve.
 
 ### 7. Rebuilding clusters is slow and grows faster than linearly
@@ -105,6 +115,7 @@ The "before" numbers are the runs listed at the bottom; after the fixes, rerun t
   - store unpacked vectors as packed strings and unpack on demand;
   - with FFI available nothing needs unpacking (the code already skips `$cache` then), so only `$dot` needs a cap;
   - document that the cache is for repeated queries in long-running processes.
+- **It also crashes:** in run #21 (10 warm-up queries instead of 3), `php-cache-warm` at 100k hit PHP's **4 GB memory limit** (`Allowed memory size ... exhausted` in `VectorLite.php:698`) after 58 searches and 100 filtered searches. A queue worker or Octane process using `COSIM_CACHE` on a 100k table will die after about 150 distinct queries.
 
 ---
 

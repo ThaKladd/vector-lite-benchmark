@@ -1,6 +1,7 @@
 <?php
 
 use App\Benchmark\Stores\LibsqlStore;
+use App\Benchmark\Stores\MilvusStore;
 use App\Benchmark\Stores\PgvectorStore;
 use App\Benchmark\Stores\PineconeStore;
 use App\Benchmark\Stores\VectorLiteStore;
@@ -171,6 +172,31 @@ return [
                 ],
             ],
         ],
+
+        'milvus' => [
+            'label' => 'Milvus',
+            'description' => 'Milvus standalone (ddev milvus container) over its REST API. One collection per index type, with the same HNSW and IVF settings as pgvector.',
+            'store' => MilvusStore::class,
+            'variants' => [
+                'exact' => [
+                    'label' => 'FLAT (brute force)',
+                    'params' => [],
+                ],
+                'hnsw' => [
+                    'label' => 'HNSW index',
+                    'params' => ['ef_search' => 40],
+                ],
+                'ivfflat' => [
+                    'label' => 'IVF_FLAT index',
+                    'params' => ['probes' => 10],
+                ],
+            ],
+            'build' => [
+                'hnsw_m' => 16,
+                'hnsw_ef_construction' => 64,
+                'ivfflat_lists' => 'auto', // rows / 1000, at least 10 (as pgvector)
+            ],
+        ],
     ],
 
     'libsql' => [
@@ -184,6 +210,12 @@ return [
         'cloud' => env('PINECONE_CLOUD', 'aws'),
         'region' => env('PINECONE_REGION', 'us-east-1'),
         'api_version' => env('PINECONE_API_VERSION', '2025-04'),
+    ],
+
+    'milvus' => [
+        'url' => env('MILVUS_URL', 'http://milvus:19530'),
+        'token' => env('MILVUS_TOKEN'),
+        'version' => 'v3.0.7', // the image in .ddev/docker-compose.milvus.yaml
     ],
 
     // Where finished runs are exported as JSON (committed to the repository).

@@ -1,0 +1,490 @@
+{
+    "run": {
+        "id": 24,
+        "command": "php artisan bench:run --backend=pgvector --variant=ivfflat --size=10000 --size=100000 --ops=search --ops=filtered --sweep=probes:1,3,10,30 '--label=pgvector IVFFlat: probes'",
+        "label": "pgvector IVFFlat: probes",
+        "status": "running",
+        "started_at": "2026-12-06T19:40:36+00:00",
+        "finished_at": null
+    },
+    "environment": {
+        "php": "8.5.7",
+        "laravel": "13.45.0",
+        "vector_lite": "v0.5.1",
+        "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cpu_cores": 24,
+        "memory": "30.9 GB",
+        "ffi_extension": true,
+        "embedding_model": "text-embedding-nomic-embed-text-v1.5",
+        "dimensions": 768,
+        "dataset": "AG News",
+        "git": "ebe8f91"
+    },
+    "results": [
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 10000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "probes": 1
+            },
+            "samples": 100,
+            "mean_ms": 1.686,
+            "p50_ms": 1.63,
+            "p95_ms": 2.345,
+            "p99_ms": 2.61,
+            "min_ms": 1.053,
+            "max_ms": 3.409,
+            "ops_per_sec": 592.985,
+            "recall": 0.757,
+            "total_seconds": 0.17,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 10000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "probes": 1
+            },
+            "samples": 100,
+            "mean_ms": 1.742,
+            "p50_ms": 1.672,
+            "p95_ms": 2.412,
+            "p99_ms": 2.994,
+            "min_ms": 1.008,
+            "max_ms": 3.056,
+            "ops_per_sec": 573.978,
+            "recall": 0.753,
+            "total_seconds": 0.175,
+            "peak_memory_mb": 40,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 10000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "probes": 3
+            },
+            "samples": 100,
+            "mean_ms": 4.543,
+            "p50_ms": 4.429,
+            "p95_ms": 6.304,
+            "p99_ms": 7.443,
+            "min_ms": 3.167,
+            "max_ms": 7.537,
+            "ops_per_sec": 220.127,
+            "recall": 0.95,
+            "total_seconds": 0.457,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 10000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "probes": 3
+            },
+            "samples": 100,
+            "mean_ms": 3.898,
+            "p50_ms": 3.753,
+            "p95_ms": 5.252,
+            "p99_ms": 5.868,
+            "min_ms": 2.564,
+            "max_ms": 6.706,
+            "ops_per_sec": 256.573,
+            "recall": 0.952,
+            "total_seconds": 0.392,
+            "peak_memory_mb": 40,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 10000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "probes": 10
+            },
+            "samples": 100,
+            "mean_ms": 37.359,
+            "p50_ms": 36.861,
+            "p95_ms": 40.673,
+            "p99_ms": 44.919,
+            "min_ms": 35.782,
+            "max_ms": 45.152,
+            "ops_per_sec": 26.768,
+            "recall": 1,
+            "total_seconds": 3.739,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 10000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "probes": 10
+            },
+            "samples": 100,
+            "mean_ms": 11.426,
+            "p50_ms": 11.3,
+            "p95_ms": 12.903,
+            "p99_ms": 13.646,
+            "min_ms": 9.86,
+            "max_ms": 13.659,
+            "ops_per_sec": 87.519,
+            "recall": 0.999,
+            "total_seconds": 1.145,
+            "peak_memory_mb": 40,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 10000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "probes": 30
+            },
+            "samples": 100,
+            "mean_ms": 39.203,
+            "p50_ms": 37.668,
+            "p95_ms": 49.493,
+            "p99_ms": 52.428,
+            "min_ms": 36.292,
+            "max_ms": 52.9,
+            "ops_per_sec": 25.508,
+            "recall": 1,
+            "total_seconds": 3.923,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 10000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "probes": 30
+            },
+            "samples": 100,
+            "mean_ms": 11.758,
+            "p50_ms": 11.413,
+            "p95_ms": 15.399,
+            "p99_ms": 18.62,
+            "min_ms": 9.921,
+            "max_ms": 20.909,
+            "ops_per_sec": 85.049,
+            "recall": 0.999,
+            "total_seconds": 1.178,
+            "peak_memory_mb": 40,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 100000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "probes": 1
+            },
+            "samples": 100,
+            "mean_ms": 1.979,
+            "p50_ms": 1.904,
+            "p95_ms": 2.911,
+            "p99_ms": 3.191,
+            "min_ms": 1.144,
+            "max_ms": 3.945,
+            "ops_per_sec": 505.398,
+            "recall": 0.677,
+            "total_seconds": 0.199,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 100000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "probes": 1
+            },
+            "samples": 100,
+            "mean_ms": 1.957,
+            "p50_ms": 1.885,
+            "p95_ms": 2.775,
+            "p99_ms": 3.307,
+            "min_ms": 1.009,
+            "max_ms": 3.312,
+            "ops_per_sec": 510.908,
+            "recall": 0.665,
+            "total_seconds": 0.197,
+            "peak_memory_mb": 40,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 100000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "probes": 3
+            },
+            "samples": 100,
+            "mean_ms": 4.294,
+            "p50_ms": 4.207,
+            "p95_ms": 6.325,
+            "p99_ms": 7.77,
+            "min_ms": 2.315,
+            "max_ms": 8.093,
+            "ops_per_sec": 232.875,
+            "recall": 0.876,
+            "total_seconds": 0.432,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 100000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "probes": 3
+            },
+            "samples": 100,
+            "mean_ms": 3.687,
+            "p50_ms": 3.602,
+            "p95_ms": 5.307,
+            "p99_ms": 5.702,
+            "min_ms": 1.668,
+            "max_ms": 6.54,
+            "ops_per_sec": 271.21,
+            "recall": 0.869,
+            "total_seconds": 0.371,
+            "peak_memory_mb": 40,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 100000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "probes": 10
+            },
+            "samples": 100,
+            "mean_ms": 9.634,
+            "p50_ms": 9.496,
+            "p95_ms": 12.082,
+            "p99_ms": 12.85,
+            "min_ms": 6.803,
+            "max_ms": 13.8,
+            "ops_per_sec": 103.794,
+            "recall": 0.967,
+            "total_seconds": 0.966,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 100000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "probes": 10
+            },
+            "samples": 100,
+            "mean_ms": 9.554,
+            "p50_ms": 9.499,
+            "p95_ms": 11.646,
+            "p99_ms": 12.593,
+            "min_ms": 6.977,
+            "max_ms": 15.155,
+            "ops_per_sec": 104.668,
+            "recall": 0.966,
+            "total_seconds": 0.958,
+            "peak_memory_mb": 40,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 100000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "probes": 30
+            },
+            "samples": 100,
+            "mean_ms": 24.154,
+            "p50_ms": 23.532,
+            "p95_ms": 30.087,
+            "p99_ms": 34.444,
+            "min_ms": 19.024,
+            "max_ms": 34.446,
+            "ops_per_sec": 41.4,
+            "recall": 0.997,
+            "total_seconds": 2.418,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 100000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "probes": 30
+            },
+            "samples": 100,
+            "mean_ms": 23.557,
+            "p50_ms": 23.134,
+            "p95_ms": 27.973,
+            "p99_ms": 30.276,
+            "min_ms": 19.057,
+            "max_ms": 30.962,
+            "ops_per_sec": 42.45,
+            "recall": 0.994,
+            "total_seconds": 2.357,
+            "peak_memory_mb": 40,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        }
+    ]
+}

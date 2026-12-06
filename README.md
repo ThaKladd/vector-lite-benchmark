@@ -1,6 +1,6 @@
 # vector-lite benchmark
 
-How fast is [vector-lite](https://github.com/ThaKladd/vector-lite), vector search inside your existing SQLite database for Laravel, next to a real vector database? This repository measures it against **pgvector**, **Turso / libSQL** and **Pinecone** on the same 100,000 embedded documents, from the same PHP code, and shows the results on a small local site where you can also start new runs.
+How fast is [vector-lite](https://github.com/ThaKladd/vector-lite), vector search inside your existing SQLite database for Laravel, next to a real vector database? This repository measures it against **pgvector**, **Turso / libSQL**, **Milvus** and **Pinecone** on the same 100,000 embedded documents, from the same PHP code, and shows the results on a small local site where you can also start new runs.
 
 <!-- RESULTS:START -->
 <!-- RESULTS:END -->
@@ -25,9 +25,10 @@ Every sample is timed end to end from PHP: building the query, the round trip wh
 | **vector-lite** 0.5 on SQLite | `php` brute force, `php-cache` (COSIM_CACHE, emptied per query like a PHP-FPM request), `php-cache-warm` (cache kept, like a queue worker/Octane), `ffi` (dot product in C through FFI), `cluster` and `cluster-ffi` (search only the 3 closest clusters, schema as `vector-lite:cluster` creates it), `cluster-ffi-idx` (the same with an index on `document_cluster_id`) | in-process, through the `VectorModel` / query builder API an app would use |
 | **pgvector** 0.8 on Postgres 17 | `exact` (sequential scan), `hnsw` (m=16, ef_construction=64, ef_search=40), `ivfflat` (lists = rows/1000, probes=10) | TCP to a local container |
 | **Turso / libSQL** (sqld) | `exact` (`vector_distance_cos` scan), `diskann` (`vector_top_k`, float8-compressed, 32 neighbours) | HTTP (Hrana) to a local container |
-| **Pinecone** serverless | `serverless` | HTTPS to Pinecone's cloud |
+| **Pinecone** serverless | `serverless` | HTTPS to Pinecone's cloud (aws us-east-1) |
+| **Milvus** 3.0 standalone | `exact` (FLAT), `hnsw` (M=16, efConstruction=64, ef=40), `ivfflat` (IVF_FLAT, nlist = rows/1000, nprobe=10): the same settings as pgvector | REST API to a local container |
 
-Search parameters can be changed per run (`--param ef_search=100`) or swept to draw the recall/latency trade-off (`--sweep=clusters:1,3,10,30`).
+Search parameters can be changed per run (`--param ef_search=100`, which Milvus reads as `ef` and `probes` as `nprobe`) or swept to draw the recall/latency trade-off (`--sweep=clusters:1,3,10,30`).
 
 ### Data
 
@@ -35,12 +36,12 @@ Search parameters can be changed per run (`--param ef_search=100`) or swept to d
 
 ## Running it
 
-Requirements: [DDEV](https://ddev.com) and an OpenAI-compatible embedding endpoint (LM Studio/Bionic, Ollama, or OpenAI itself). Pinecone is optional.
+Requirements: [DDEV](https://ddev.com) and an OpenAI-compatible embedding endpoint (LM Studio/Bionic, Ollama, or OpenAI itself). Pinecone is optional. `ddev start` also starts Postgres + pgvector, libSQL (sqld) and Milvus standalone (embedded etcd, local storage, about 1 GB of RAM idle).
 
 ```bash
 git clone https://github.com/ThaKladd/vector-lite-benchmark && cd vector-lite-benchmark
 cp .env.example .env            # then set the embedding endpoint, and PINECONE_API_KEY if you want Pinecone
-ddev start                      # web + pgvector + libsql containers, queue worker
+ddev start                      # web + pgvector + libsql + milvus containers, queue worker
 ddev composer install
 ddev artisan key:generate
 ddev artisan migrate
@@ -74,7 +75,7 @@ ddev artisan bench:run --param flush_cache=0 --label="warm caches"
 
 | Option | Default | |
 | --- | --- | --- |
-| `--backend=` | all | `vectorlite`, `pgvector`, `libsql`, `pinecone` (comma separated or repeated) |
+| `--backend=` | all | `vectorlite`, `pgvector`, `libsql`, `pinecone`, `milvus` (comma separated or repeated) |
 | `--variant=` | all | variant names from the table above |
 | `--size=` | all | `1000`, `10000`, `100000` |
 | `--ops=` | all | `search`, `filtered`, `similar`, `lookup`, `insert` |
@@ -100,14 +101,15 @@ Every run is stored in `database/database.sqlite` and, when it has results, expo
 - **vector-lite**: a `Document extends VectorModel` with `$table->vectorLite('vector', dimensions: 768)` plus the cluster table from `vector-lite:cluster`, one SQLite file per corpus size. Bulk loading packs each vector with the model's own mutator and inserts in batches; clusters are then built with vector-lite's `rebuildClusters()` (the path `vector-lite:reembed` uses). Searches use `bestByVector()`, `where('label', ...)`, `getBestVectorMatches()` and `getBestClustersByVector()`. Each variant runs in its own PHP process, because vector-lite reads its config once and registers `COSIM` on the default connection.
 - **pgvector**: `COPY` for the bulk load, one table per index type so inserts pay only their own index, `<=>` cosine distance, `hnsw.iterative_scan` / `ivfflat.iterative_scan` so filtered searches still return k rows.
 - **libSQL**: `F32_BLOB(768)` columns, inserts batched in one transaction per HTTP request, `libsql_vector_idx` with `compress_neighbors=float8, max_neighbors=32` (the uncompressed default cost 45-65 ms per row already at 1,000 rows), `vector_top_k` for the indexed search and over-fetching ×10 when filtering, since the index cannot filter.
-- **Pinecone**: one serverless index (cosine, 768) with a namespace per size, text and category as metadata, upserts of 100, metadata filter for `filtered`, query-by-id for `similar`.
+- **Pinecone**: one serverless index (cosine, 768) with a namespace per size, text and category as metadata, upserts of 100, metadata filter for `filtered`, query-by-id for `similar`. The benchmark only ever touches an index it created itself (tagged `created_by=vector-lite-benchmark`).
+- **Milvus**: one collection per index type (`docs_{size}_exact|hnsw|ivfflat`, COSINE), id/label/title/body/embedding fields, inserts of 500, flush + index + load timed together as the index build, `label == n` filter expressions, and `similar` as two requests (get the stored vector, then search), since there is no search by id. Default (Bounded) consistency for searches.
 
 Caveats: everything except Pinecone runs on one machine (WSL2 / Docker Desktop here), so the numbers compare the approaches rather than predict production; vector-lite has no network hop while the others do, and Pinecone's numbers are mostly the internet round trip. Recall is measured against a pgvector full scan of the same float32 vectors.
 
 ## Findings along the way
 
 - vector-lite 0.5.1's `filterByClosestClusters()` filters on `document_cluster_cluster_id` (it asks the *cluster* model for the foreign key), which SQLite treats as a string literal, so a clustered search returns no rows. The benchmark does the same thing with `getBestClustersByVector()` + `whereIn('document_cluster_id', ...)` until that is fixed.
-- vector-lite's `vector-lite:cluster` migration adds `foreignId('document_cluster_id')->constrained()`. MySQL indexes a foreign key by itself, SQLite does not, so the cluster filter scans the whole table, and because the cluster id is stored after the 3 KB vector, it reads every row's overflow pages: at 100k, searching the 620 documents of 3 clusters took 133 ms, as long as a brute-force scan. The `cluster-ffi-idx` variant is the same search with that index added.
+- vector-lite's `vector-lite:cluster` migration adds `foreignId('document_cluster_id')->constrained()`. MySQL indexes a foreign key by itself, SQLite does not, so the cluster filter scans the whole table, and because the cluster id is stored after the 3 KB vector, it reads every row's overflow pages: at 100k, searching the 620 documents of 3 clusters took 133 ms, as long as a brute-force scan. The `cluster-ffi-idx` variant is the same search with that index added: 65 → 18.6 ms at 100k. Clustered recall stays low regardless (0.25 with 3 clusters, 0.73 with 100), because a cluster's vector is its first member's vector, never a centroid. Details and suggested fixes: [docs/vector-lite-fixes.md](docs/vector-lite-fixes.md).
 - Cold caches: at 100k, pgvector HNSW measured 85 ms per search and DiskANN 162 ms when the index was still on disk, against 1.9 ms and 6.3 ms once it was in memory. Every store now reads its table and index once (`pg_prewarm` for Postgres) before measuring, then runs 10 unmeasured warm-up operations.
 - libSQL's DiskANN index with default settings stores full float32 neighbour vectors in every node: ~45-65 ms per indexed row even at 1,000 rows, and gigabytes of replication log. Compressed neighbours make it 5-10× faster.
 

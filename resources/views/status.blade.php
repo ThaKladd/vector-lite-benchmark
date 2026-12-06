@@ -70,7 +70,7 @@
         @endforeach
         </tbody>
     </table>
-    <p class="muted small" style="margin-top:.75rem">pgvector and libSQL keep one table per index type (plain, HNSW, IVFFlat / plain, DiskANN), so the counts are per table. Pinecone needs <code>PINECONE_API_KEY</code> in <code>.env</code>; the index is created on the first load.</p>
+    <p class="muted small" style="margin-top:.75rem">pgvector, libSQL and Milvus keep one table (collection) per index type, so the count shown is that of the plain/exact one. Pinecone needs <code>PINECONE_API_KEY</code> in <code>.env</code>; the index is created on the first load.</p>
 </div>
 
 <div class="card table-wrap">

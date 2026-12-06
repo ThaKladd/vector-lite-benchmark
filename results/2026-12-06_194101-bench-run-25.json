@@ -1,0 +1,455 @@
+{
+    "run": {
+        "id": 25,
+        "command": "php artisan bench:run --backend=pinecone '--label=Pinecone serverless (aws us-east-1), all sizes'",
+        "label": "Pinecone serverless (aws us-east-1), all sizes",
+        "status": "running",
+        "started_at": "2026-12-06T19:41:01+00:00",
+        "finished_at": null
+    },
+    "environment": {
+        "php": "8.5.7",
+        "laravel": "13.45.0",
+        "vector_lite": "v0.5.1",
+        "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cpu_cores": 24,
+        "memory": "30.9 GB",
+        "ffi_extension": true,
+        "embedding_model": "text-embedding-nomic-embed-text-v1.5",
+        "dimensions": 768,
+        "dataset": "AG News",
+        "git": "ebe8f91"
+    },
+    "results": [
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 1000,
+            "operation": "search",
+            "k": 10,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 279.192,
+            "p50_ms": 110.226,
+            "p95_ms": 1130.676,
+            "p99_ms": 1577.074,
+            "min_ms": 109.014,
+            "max_ms": 1789.276,
+            "ops_per_sec": 3.582,
+            "recall": 0.998,
+            "total_seconds": 27.92,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 1000,
+            "operation": "filtered",
+            "k": 10,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 128.287,
+            "p50_ms": 110.04,
+            "p95_ms": 121.726,
+            "p99_ms": 524.746,
+            "min_ms": 108.044,
+            "max_ms": 871.128,
+            "ops_per_sec": 7.795,
+            "recall": 0.997,
+            "total_seconds": 12.831,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 1000,
+            "operation": "similar",
+            "k": 10,
+            "params": [],
+            "samples": 75,
+            "mean_ms": 806.69,
+            "p50_ms": 558.85,
+            "p95_ms": 1397.177,
+            "p99_ms": 7178.282,
+            "min_ms": 109.038,
+            "max_ms": 14200.863,
+            "ops_per_sec": 1.24,
+            "recall": 0.9973,
+            "total_seconds": 60.497,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                },
+                "warmup": 10,
+                "recall_samples": 75
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 1000,
+            "operation": "lookup",
+            "k": null,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 119.908,
+            "p50_ms": 110.07,
+            "p95_ms": 209.794,
+            "p99_ms": 232.367,
+            "min_ms": 105.749,
+            "max_ms": 470.116,
+            "ops_per_sec": 8.34,
+            "recall": null,
+            "total_seconds": 11.992,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 1000,
+            "operation": "insert",
+            "k": null,
+            "params": [],
+            "samples": 50,
+            "mean_ms": 244.006,
+            "p50_ms": 239.859,
+            "p95_ms": 240.88,
+            "p99_ms": 402.881,
+            "min_ms": 229.104,
+            "max_ms": 530.324,
+            "ops_per_sec": 4.098,
+            "recall": null,
+            "total_seconds": 12.199,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 10000,
+            "operation": "search",
+            "k": 10,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 114.481,
+            "p50_ms": 110.081,
+            "p95_ms": 120.231,
+            "p99_ms": 250.42,
+            "min_ms": 108.882,
+            "max_ms": 279.542,
+            "ops_per_sec": 8.735,
+            "recall": 0.995,
+            "total_seconds": 11.45,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 10000,
+            "operation": "filtered",
+            "k": 10,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 117.489,
+            "p50_ms": 110.029,
+            "p95_ms": 120.918,
+            "p99_ms": 329.486,
+            "min_ms": 108.746,
+            "max_ms": 330.717,
+            "ops_per_sec": 8.511,
+            "recall": 0.995,
+            "total_seconds": 11.749,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 10000,
+            "operation": "similar",
+            "k": 10,
+            "params": [],
+            "samples": 60,
+            "mean_ms": 1007.21,
+            "p50_ms": 620.063,
+            "p95_ms": 2341.624,
+            "p99_ms": 8762.016,
+            "min_ms": 108.092,
+            "max_ms": 12290.585,
+            "ops_per_sec": 0.993,
+            "recall": 0.9967,
+            "total_seconds": 60.431,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                },
+                "warmup": 10,
+                "recall_samples": 60
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 10000,
+            "operation": "lookup",
+            "k": null,
+            "params": [],
+            "samples": 67,
+            "mean_ms": 897.234,
+            "p50_ms": 855.681,
+            "p95_ms": 1786.88,
+            "p99_ms": 2052.602,
+            "min_ms": 269.573,
+            "max_ms": 2154.101,
+            "ops_per_sec": 1.115,
+            "recall": null,
+            "total_seconds": 60.112,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 10000,
+            "operation": "insert",
+            "k": null,
+            "params": [],
+            "samples": 50,
+            "mean_ms": 249.137,
+            "p50_ms": 240.119,
+            "p95_ms": 259.538,
+            "p99_ms": 415.482,
+            "min_ms": 229.824,
+            "max_ms": 560.505,
+            "ops_per_sec": 4.014,
+            "recall": null,
+            "total_seconds": 12.457,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 100000,
+            "operation": "search",
+            "k": 10,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 186.593,
+            "p50_ms": 110.301,
+            "p95_ms": 671.043,
+            "p99_ms": 921.247,
+            "min_ms": 107.516,
+            "max_ms": 1029.616,
+            "ops_per_sec": 5.359,
+            "recall": 0.989,
+            "total_seconds": 18.662,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 100000,
+            "operation": "filtered",
+            "k": 10,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 136.586,
+            "p50_ms": 110.218,
+            "p95_ms": 209.559,
+            "p99_ms": 459.466,
+            "min_ms": 109.475,
+            "max_ms": 1429.641,
+            "ops_per_sec": 7.321,
+            "recall": 0.99,
+            "total_seconds": 13.66,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 100000,
+            "operation": "similar",
+            "k": 10,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 483.602,
+            "p50_ms": 429.735,
+            "p95_ms": 1092.567,
+            "p99_ms": 2151.546,
+            "min_ms": 109.871,
+            "max_ms": 3579.852,
+            "ops_per_sec": 2.068,
+            "recall": 0.988,
+            "total_seconds": 48.36,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 100000,
+            "operation": "lookup",
+            "k": null,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 560.346,
+            "p50_ms": 169.073,
+            "p95_ms": 1914.513,
+            "p99_ms": 3741.705,
+            "min_ms": 107.747,
+            "max_ms": 5889.618,
+            "ops_per_sec": 1.785,
+            "recall": null,
+            "total_seconds": 56.031,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 100000,
+            "operation": "insert",
+            "k": null,
+            "params": [],
+            "samples": 50,
+            "mean_ms": 241.003,
+            "p50_ms": 240.009,
+            "p95_ms": 245.79,
+            "p99_ms": 280.523,
+            "min_ms": 229.978,
+            "max_ms": 300.276,
+            "ops_per_sec": 4.149,
+            "recall": null,
+            "total_seconds": 12.05,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                },
+                "warmup": 10
+            }
+        }
+    ]
+}

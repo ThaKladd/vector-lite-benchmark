@@ -1,0 +1,36 @@
+# Milvus standalone (embedded etcd, local storage), the same setup as
+# milvus-io/milvus scripts/standalone_embed.sh. REST API: http://milvus:19530
+services:
+  milvus:
+    container_name: ddev-${DDEV_SITENAME}-milvus
+    image: milvusdb/milvus:v3.0.7
+    command: ["milvus", "run", "standalone"]
+    user: "0:0"   # the image runs as "milvus"; root avoids chown-ing the named volume first
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      ETCD_USE_EMBED: "true"
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      ETCD_CONFIG_PATH: /milvus/configs/embedEtcd.yaml
+      COMMON_STORAGETYPE: local
+      DEPLOY_MODE: STANDALONE
+    volumes:
+      - milvus-data:/var/lib/milvus
+      - ./milvus/embedEtcd.yaml:/milvus/configs/embedEtcd.yaml
+      - ./milvus/user.yaml:/milvus/configs/user.yaml
+      - ".:/mnt/ddev_config"
+    expose:
+      - "19530"
+      - "9091"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 30s
+      start_period: 90s
+      timeout: 20s
+      retries: 3
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+
+volumes:
+  milvus-data:

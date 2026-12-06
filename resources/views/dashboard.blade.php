@@ -4,7 +4,7 @@
 @section('content')
 <div class="page-head">
     <div>
-        <h1>vector-lite vs pgvector, libSQL and Pinecone</h1>
+        <h1>vector-lite vs pgvector, libSQL, Pinecone and Milvus</h1>
         <p class="muted">
             AG News, {{ number_format(config('benchmark.dataset.corpus')) }} news snippets embedded with
             <span class="mono">{{ config('vector-lite.embeddings.model') }}</span> ({{ config('benchmark.dimensions') }} dims).

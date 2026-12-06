@@ -1,6 +1,6 @@
 # vector-lite benchmark
 
-Laravel 13 app (PHP 8.5, DDEV) that benchmarks `thakladd/vector-lite` (vector search inside SQLite) against pgvector, Turso/libSQL and Pinecone, with artisan commands and a small web UI to run them and read the results.
+Laravel 13 app (PHP 8.5, DDEV) that benchmarks `thakladd/vector-lite` (vector search inside SQLite) against pgvector, Turso/libSQL, Milvus and Pinecone, with artisan commands and a small web UI to run them and read the results.
 
 **PHP, Composer and Node only exist inside DDEV**: prefix every tool command with `ddev` (`ddev artisan bench:status`, `ddev composer ...`).
 
@@ -9,7 +9,8 @@ Laravel 13 app (PHP 8.5, DDEV) that benchmarks `thakladd/vector-lite` (vector se
 - `web`: the app. SQLite `database/database.sqlite` holds the dataset, embeddings, ground truth, runs and results.
 - `pgvector` (`.ddev/docker-compose.pgvector.yaml`): Postgres 17 + pgvector, connection `pgvector` (host `pgvector`, db/user/pass `db`).
 - `libsql` (`.ddev/docker-compose.libsql.yaml`): Turso's sqld, Hrana HTTP at `http://libsql:8080`. Client: `App\Benchmark\Support\LibsqlClient` (JSON must be sent with unescaped slashes: sqld rejects `\/` in base64 blobs).
-- Pinecone: REST API, needs `PINECONE_API_KEY`; the index is created on first `bench:load pinecone`.
+- `milvus` (`.ddev/docker-compose.milvus.yaml`): Milvus v3 standalone (embedded etcd, local storage), REST v2 at `http://milvus:19530/v2/vectordb/`. Errors come back as HTTP 200 with a non-zero `code` (`MilvusStore::call()` throws on those). Collections must be flushed, indexed and loaded before search/count.
+- Pinecone: REST API, needs `PINECONE_API_KEY`; the index is created on first `bench:load pinecone`. The account has other indexes: `PineconeStore` only uses an index tagged `created_by=vector-lite-benchmark` and must never touch others.
 - Embeddings: Bionic (LM Studio) on the Windows host, `http://host.docker.internal:1235/v1/`, `text-embedding-nomic-embed-text-v1.5`, 768 dims, prefixes `search_document: ` / `search_query: `. Start it with `/mnt/c/Users/johni/.lmstudio/bin/lms.exe server start` and `lms.exe load text-embedding-nomic-embed-text-v1.5 --gpu max -y`.
 - Queue worker: a DDEV `web_extra_daemons` entry runs `queue:work` for runs started from the UI. It caches code: `ddev exec supervisorctl restart webextradaemons:queue` after changing PHP.
 
