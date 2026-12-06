@@ -166,8 +166,16 @@ class PgvectorStore extends VectorStore
             default => null,
         };
 
-        // Warm the table into shared buffers.
-        $db->select("select count(*) from {$this->table($size)}");
+        // Load the table, its TOASTed vectors and its indexes into shared
+        // buffers, so the first measured operation is not a cold read.
+        $table = $this->table($size);
+        $db->statement('CREATE EXTENSION IF NOT EXISTS pg_prewarm');
+        $db->select(
+            'SELECT pg_prewarm(c.oid) FROM pg_class c WHERE c.oid = ?::regclass
+                OR c.oid = (SELECT reltoastrelid FROM pg_class WHERE oid = ?::regclass)
+                OR c.oid IN (SELECT indexrelid FROM pg_index WHERE indrelid = ?::regclass)',
+            [$table, $table, $table]
+        );
     }
 
     public function search(int $size, array $vector, int $k, ?int $label = null): array

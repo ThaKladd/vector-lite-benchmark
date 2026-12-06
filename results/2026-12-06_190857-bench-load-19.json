@@ -1,0 +1,179 @@
+{
+    "run": {
+        "id": 19,
+        "command": "php artisan bench:load pinecone --size=1000,10000,100000 --batch=1000 '--label=pinecone load'",
+        "label": "pinecone load",
+        "status": "running",
+        "started_at": "2026-12-06T19:08:57+00:00",
+        "finished_at": null
+    },
+    "environment": {
+        "php": "8.5.7",
+        "laravel": "13.45.0",
+        "vector_lite": "v0.5.1",
+        "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cpu_cores": 24,
+        "memory": "30.9 GB",
+        "ffi_extension": true,
+        "embedding_model": "text-embedding-nomic-embed-text-v1.5",
+        "dimensions": 768,
+        "dataset": "AG News",
+        "git": "ee05f19"
+    },
+    "results": [
+        {
+            "backend": "pinecone",
+            "variant": "bulk",
+            "size": 1000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 1000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 81.913,
+            "recall": null,
+            "total_seconds": 12.208,
+            "peak_memory_mb": 40,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                }
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 1000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 0.883,
+            "peak_memory_mb": 40,
+            "extra": {
+                "name": "Pinecone freshness (until all vectors counted)"
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "bulk",
+            "size": 10000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 10000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 175.255,
+            "recall": null,
+            "total_seconds": 57.06,
+            "peak_memory_mb": 40,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                }
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 10000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 0.873,
+            "peak_memory_mb": 40,
+            "extra": {
+                "name": "Pinecone freshness (until all vectors counted)"
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "bulk",
+            "size": 100000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 100000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 128.775,
+            "recall": null,
+            "total_seconds": 776.546,
+            "peak_memory_mb": 40,
+            "extra": {
+                "store": {
+                    "index": "vector-lite-benchmark",
+                    "cloud": "aws",
+                    "region": "us-east-1",
+                    "api_version": "2025-04"
+                }
+            }
+        },
+        {
+            "backend": "pinecone",
+            "variant": "serverless",
+            "size": 100000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 1.172,
+            "peak_memory_mb": 40,
+            "extra": {
+                "name": "Pinecone freshness (until all vectors counted)"
+            }
+        }
+    ]
+}

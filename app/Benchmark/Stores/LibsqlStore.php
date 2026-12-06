@@ -107,7 +107,12 @@ class LibsqlStore extends VectorStore
 
     public function prepareSession(int $size): void
     {
-        $this->client()->query("select count(*) from {$this->table($size)}");
+        // Read every row and, for DiskANN, every index node once, so the first
+        // measured operation is not a cold read.
+        $this->client()->query("select sum(length(embedding)) + sum(length(body)) from {$this->table($size)}");
+        if ($this->variant === 'diskann') {
+            $this->client()->query("select sum(length(data)) from {$this->index($size)}_shadow");
+        }
     }
 
     public function search(int $size, array $vector, int $k, ?int $label = null): array

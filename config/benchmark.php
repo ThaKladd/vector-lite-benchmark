@@ -45,7 +45,7 @@ return [
     'defaults' => [
         'k' => 10,
         'queries' => 100,
-        'warmup' => 3,
+        'warmup' => 10,
         'inserts' => 50,
         'time_limit' => 60, // seconds per operation per variant, at least `min_samples` are always taken
         'min_samples' => 5,

@@ -139,8 +139,10 @@ class VectorLiteStore extends VectorStore
 
     public function prepareSession(int $size): void
     {
-        // Warm SQLite's page cache the same way for every variant.
-        DB::select('select count(*) from documents');
+        // Read every row once (the same for every variant), so the first
+        // measured operation is not a cold read.
+        DB::select('select sum(length(vector)) + sum(length(vector_small)) + sum(length(body)) from documents');
+        DB::select('select count(*) from document_clusters');
     }
 
     /**

@@ -80,7 +80,7 @@ ddev artisan bench:run --param flush_cache=0 --label="warm caches"
 | `--ops=` | all | `search`, `filtered`, `similar`, `lookup`, `insert` |
 | `--k=` | 10 | neighbours per search |
 | `--queries=` | 100 | measured operations per op, at most |
-| `--warmup=` | 3 | unmeasured operations first |
+| `--warmup=` | 10 | unmeasured operations first (after the store has read its table and index into memory) |
 | `--inserts=` | 50 | measured inserts |
 | `--time-limit=` | 60 | seconds per op per variant before stopping early (at least 5 samples are always taken) |
 | `--param=` | | override a variant parameter: `ef_search`, `probes`, `clusters`, `flush_cache`, `overfetch`, `iterative_scan` |
