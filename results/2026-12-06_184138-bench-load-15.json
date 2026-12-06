@@ -1,0 +1,100 @@
+{
+    "run": {
+        "id": 15,
+        "command": "php artisan bench:load pgvector --size=100000 --batch=1000 '--label=load 100k'",
+        "label": "load 100k",
+        "status": "running",
+        "started_at": "2026-12-06T18:41:38+00:00",
+        "finished_at": null
+    },
+    "environment": {
+        "php": "8.5.7",
+        "laravel": "13.45.0",
+        "vector_lite": "v0.5.1",
+        "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cpu_cores": 24,
+        "memory": "30.9 GB",
+        "ffi_extension": true,
+        "embedding_model": "text-embedding-nomic-embed-text-v1.5",
+        "dimensions": 768,
+        "dataset": "AG News",
+        "git": null
+    },
+    "results": [
+        {
+            "backend": "pgvector",
+            "variant": "bulk",
+            "size": 100000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 100000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 2771.471,
+            "recall": null,
+            "total_seconds": 36.082,
+            "peak_memory_mb": 52,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                }
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "hnsw",
+            "size": 100000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 26.232,
+            "peak_memory_mb": 52,
+            "extra": {
+                "name": "HNSW index",
+                "m": 16,
+                "ef_construction": 64
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 100000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 3.177,
+            "peak_memory_mb": 52,
+            "extra": {
+                "name": "IVFFlat index",
+                "lists": 100
+            }
+        }
+    ]
+}

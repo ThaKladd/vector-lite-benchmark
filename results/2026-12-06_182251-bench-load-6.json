@@ -1,0 +1,53 @@
+{
+    "run": {
+        "id": 6,
+        "command": "php artisan bench:load --backend='libsql' --size='1000' --batch='1000'",
+        "label": null,
+        "status": "running",
+        "started_at": "2026-12-06T18:22:51+00:00",
+        "finished_at": null
+    },
+    "environment": {
+        "php": "8.5.7",
+        "laravel": "13.45.0",
+        "vector_lite": "v0.5.1",
+        "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cpu_cores": 24,
+        "memory": "30.9 GB",
+        "ffi_extension": true,
+        "embedding_model": "text-embedding-nomic-embed-text-v1.5",
+        "dimensions": 768,
+        "dataset": "AG News",
+        "git": null
+    },
+    "results": [
+        {
+            "backend": "libsql",
+            "variant": "bulk",
+            "size": 1000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 1000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 1052.591,
+            "recall": null,
+            "total_seconds": 0.95,
+            "peak_memory_mb": 60,
+            "extra": {
+                "store": {
+                    "libsql_sqlite": "3.47.0",
+                    "url": "http://libsql:8080"
+                }
+            }
+        }
+    ]
+}

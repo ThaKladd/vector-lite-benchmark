@@ -1,0 +1,207 @@
+{
+    "run": {
+        "id": 13,
+        "command": "php artisan bench:load vectorlite pgvector libsql --size=10000 --batch=1000 '--label=load 10k'",
+        "label": "load 10k",
+        "status": "running",
+        "started_at": "2026-12-06T18:37:46+00:00",
+        "finished_at": null
+    },
+    "environment": {
+        "php": "8.5.7",
+        "laravel": "13.45.0",
+        "vector_lite": "v0.5.1",
+        "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cpu_cores": 24,
+        "memory": "30.9 GB",
+        "ffi_extension": true,
+        "embedding_model": "text-embedding-nomic-embed-text-v1.5",
+        "dimensions": 768,
+        "dataset": "AG News",
+        "git": null
+    },
+    "results": [
+        {
+            "backend": "vectorlite",
+            "variant": "bulk",
+            "size": 10000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 10000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 1051.344,
+            "recall": null,
+            "total_seconds": 9.512,
+            "peak_memory_mb": 74,
+            "extra": {
+                "store": {
+                    "vector_lite": "v0.5.1",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                }
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "cluster",
+            "size": 10000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 11.447,
+            "peak_memory_mb": 74,
+            "extra": {
+                "name": "vector-lite clusters",
+                "clusters": 160,
+                "clusters_size": 500,
+                "clustering_dimensions": 64
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "bulk",
+            "size": 10000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 10000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 3234.129,
+            "recall": null,
+            "total_seconds": 3.092,
+            "peak_memory_mb": 52,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                }
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "hnsw",
+            "size": 10000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 4.066,
+            "peak_memory_mb": 52,
+            "extra": {
+                "name": "HNSW index",
+                "m": 16,
+                "ef_construction": 64
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 10000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 0.495,
+            "peak_memory_mb": 52,
+            "extra": {
+                "name": "IVFFlat index",
+                "lists": 10
+            }
+        },
+        {
+            "backend": "libsql",
+            "variant": "bulk",
+            "size": 10000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 10000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 2031.138,
+            "recall": null,
+            "total_seconds": 4.923,
+            "peak_memory_mb": 60,
+            "extra": {
+                "store": {
+                    "libsql_sqlite": "3.47.0",
+                    "url": "http://libsql:8080"
+                }
+            }
+        },
+        {
+            "backend": "libsql",
+            "variant": "diskann",
+            "size": 10000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 64.329,
+            "peak_memory_mb": 60,
+            "extra": {
+                "name": "DiskANN index",
+                "options": "metric=cosine,compress_neighbors=float8,max_neighbors=32"
+            }
+        }
+    ]
+}

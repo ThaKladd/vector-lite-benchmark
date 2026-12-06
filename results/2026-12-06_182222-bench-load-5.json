@@ -1,0 +1,157 @@
+{
+    "run": {
+        "id": 5,
+        "command": "php artisan bench:load --backend='vectorlite' --backend='pgvector' --backend='libsql' --size='1000' --batch='1000'",
+        "label": null,
+        "status": "running",
+        "started_at": "2026-12-06T18:22:22+00:00",
+        "finished_at": null
+    },
+    "environment": {
+        "php": "8.5.7",
+        "laravel": "13.45.0",
+        "vector_lite": "v0.5.1",
+        "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cpu_cores": 24,
+        "memory": "30.9 GB",
+        "ffi_extension": true,
+        "embedding_model": "text-embedding-nomic-embed-text-v1.5",
+        "dimensions": 768,
+        "dataset": "AG News",
+        "git": null
+    },
+    "results": [
+        {
+            "backend": "vectorlite",
+            "variant": "bulk",
+            "size": 1000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 1000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 696.362,
+            "recall": null,
+            "total_seconds": 1.436,
+            "peak_memory_mb": 64,
+            "extra": {
+                "store": {
+                    "vector_lite": "v0.5.1",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                }
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "cluster",
+            "size": 1000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 1.119,
+            "peak_memory_mb": 64,
+            "extra": {
+                "name": "vector-lite clusters",
+                "clusters": 32,
+                "clusters_size": 500,
+                "clustering_dimensions": 64
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "bulk",
+            "size": 1000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 1000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 2308.481,
+            "recall": null,
+            "total_seconds": 0.433,
+            "peak_memory_mb": 52,
+            "extra": {
+                "store": {
+                    "postgres": "17.12 (Debian 17.12-1.pgdg12+1)",
+                    "pgvector": "0.8.7"
+                }
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "hnsw",
+            "size": 1000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 0.466,
+            "peak_memory_mb": 52,
+            "extra": {
+                "name": "HNSW index",
+                "m": 16,
+                "ef_construction": 64
+            }
+        },
+        {
+            "backend": "pgvector",
+            "variant": "ivfflat",
+            "size": 1000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 0.3,
+            "peak_memory_mb": 52,
+            "extra": {
+                "name": "IVFFlat index",
+                "lists": 10
+            }
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+# Turso's libSQL server (sqld), SQLite with native vector columns and DiskANN
+# indexes, for the libsql backend. Reached at http://libsql:8080 (Hrana over HTTP).
+services:
+  libsql:
+    container_name: ddev-${DDEV_SITENAME}-libsql
+    image: ghcr.io/tursodatabase/libsql-server:latest
+    platform: linux/amd64
+    restart: "no"
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    environment:
+      SQLD_NODE: primary
+      SQLD_HTTP_LISTEN_ADDR: 0.0.0.0:8080
+    volumes:
+      - libsql-data:/var/lib/sqld
+      - ".:/mnt/ddev_config"
+    expose:
+      - "8080"
+volumes:
+  libsql-data:
