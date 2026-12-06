@@ -11,9 +11,15 @@ use Throwable;
  * Pinecone serverless, over its REST API. One index (created on first load,
  * cosine, 768 dims) with one namespace per corpus size. The text is kept as
  * metadata so a search returns it like the other stores do.
+ *
+ * The account may hold other indexes: this store only ever creates, writes to
+ * or deletes from an index it created itself (tagged created_by=TAG), and
+ * refuses any other index of the configured name.
  */
 class PineconeStore extends VectorStore
 {
+    public const TAG = 'vector-lite-benchmark';
+
     private ?Client $control = null;
 
     private ?Client $data = null;
@@ -47,6 +53,7 @@ class PineconeStore extends VectorStore
         if (! $index) {
             throw new RuntimeException('Pinecone index "'.config('benchmark.pinecone.index').'" does not exist yet; run bench:load pinecone first.');
         }
+        self::assertOwnIndex($index);
 
         return $this->data = new Client(['base_uri' => 'https://'.$index['host'], 'timeout' => 60, 'headers' => $this->headers()]);
     }
@@ -77,7 +84,10 @@ class PineconeStore extends VectorStore
                     'region' => config('benchmark.pinecone.region'),
                 ]],
                 'deletion_protection' => 'disabled',
+                'tags' => ['created_by' => self::TAG],
             ]]);
+        } else {
+            self::assertOwnIndex($index);
         }
 
         for ($i = 0; $i < 120; $i++) {
@@ -89,6 +99,20 @@ class PineconeStore extends VectorStore
         }
 
         throw new RuntimeException('Pinecone index did not become ready');
+    }
+
+    /** Never touch an index this benchmark did not create. */
+    private static function assertOwnIndex(array $index): void
+    {
+        if (($index['tags']['created_by'] ?? null) !== self::TAG) {
+            throw new RuntimeException(sprintf(
+                'Pinecone index "%s" exists but was not created by this benchmark (no tag created_by=%s); refusing to use it. Set PINECONE_INDEX to another name.',
+                $index['name'] ?? config('benchmark.pinecone.index'), self::TAG
+            ));
+        }
+        if ((int) ($index['dimension'] ?? 0) !== (int) config('benchmark.dimensions')) {
+            throw new RuntimeException('Pinecone index "'.$index['name'].'" has '.$index['dimension'].' dimensions, expected '.config('benchmark.dimensions').'.');
+        }
     }
 
     public function unavailableReason(): ?string
