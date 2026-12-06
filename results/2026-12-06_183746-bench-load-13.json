@@ -3,9 +3,9 @@
         "id": 13,
         "command": "php artisan bench:load vectorlite pgvector libsql --size=10000 --batch=1000 '--label=load 10k'",
         "label": "load 10k",
-        "status": "running",
+        "status": "done",
         "started_at": "2026-12-06T18:37:46+00:00",
-        "finished_at": null
+        "finished_at": "2026-12-06T18:39:28+00:00"
     },
     "environment": {
         "php": "8.5.7",

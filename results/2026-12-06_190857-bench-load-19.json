@@ -3,9 +3,9 @@
         "id": 19,
         "command": "php artisan bench:load pinecone --size=1000,10000,100000 --batch=1000 '--label=pinecone load'",
         "label": "pinecone load",
-        "status": "running",
+        "status": "done",
         "started_at": "2026-12-06T19:08:57+00:00",
-        "finished_at": null
+        "finished_at": "2026-12-06T19:23:25+00:00"
     },
     "environment": {
         "php": "8.5.7",

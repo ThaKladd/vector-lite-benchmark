@@ -3,9 +3,9 @@
         "id": 21,
         "command": "php artisan bench:run --backend=vectorlite --backend=pgvector --backend=libsql '--label=full local run (warm caches)'",
         "label": "full local run (warm caches)",
-        "status": "running",
+        "status": "failed",
         "started_at": "2026-12-06T19:23:41+00:00",
-        "finished_at": null
+        "finished_at": "2026-12-06T19:39:14+00:00"
     },
     "environment": {
         "php": "8.5.7",

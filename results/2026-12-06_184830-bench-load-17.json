@@ -3,9 +3,9 @@
         "id": 17,
         "command": "php artisan bench:load vectorlite libsql --size=100000 --batch=1000 '--label=load 100k'",
         "label": "load 100k",
-        "status": "running",
+        "status": "done",
         "started_at": "2026-12-06T18:48:30+00:00",
-        "finished_at": null
+        "finished_at": "2026-12-06T19:06:13+00:00"
     },
     "environment": {
         "php": "8.5.7",

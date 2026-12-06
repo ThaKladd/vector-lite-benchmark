@@ -1,0 +1,1328 @@
+{
+    "run": {
+        "id": 31,
+        "command": "php artisan bench:run --backend=milvus '--label=Milvus v3.0.7, all sizes'",
+        "label": "Milvus v3.0.7, all sizes",
+        "status": "done",
+        "started_at": "2026-12-06T20:00:36+00:00",
+        "finished_at": "2026-12-06T20:01:07+00:00"
+    },
+    "environment": {
+        "php": "8.5.7",
+        "laravel": "13.45.0",
+        "vector_lite": "v0.5.1",
+        "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cpu_cores": 24,
+        "memory": "30.9 GB",
+        "ffi_extension": true,
+        "embedding_model": "text-embedding-nomic-embed-text-v1.5",
+        "dimensions": 768,
+        "dataset": "AG News",
+        "git": "a1733ef"
+    },
+    "results": [
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 1000,
+            "operation": "search",
+            "k": 10,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 3.258,
+            "p50_ms": 3.137,
+            "p95_ms": 4.056,
+            "p99_ms": 4.91,
+            "min_ms": 2.763,
+            "max_ms": 5.525,
+            "ops_per_sec": 306.984,
+            "recall": 1,
+            "total_seconds": 0.327,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 1000,
+            "operation": "filtered",
+            "k": 10,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 3.018,
+            "p50_ms": 2.982,
+            "p95_ms": 3.41,
+            "p99_ms": 3.634,
+            "min_ms": 2.666,
+            "max_ms": 3.693,
+            "ops_per_sec": 331.383,
+            "recall": 1,
+            "total_seconds": 0.303,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 1000,
+            "operation": "similar",
+            "k": 10,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 5.118,
+            "p50_ms": 4.784,
+            "p95_ms": 6.547,
+            "p99_ms": 9.989,
+            "min_ms": 4.003,
+            "max_ms": 14.56,
+            "ops_per_sec": 195.39,
+            "recall": 1,
+            "total_seconds": 0.513,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 1000,
+            "operation": "lookup",
+            "k": null,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 1.439,
+            "p50_ms": 1.399,
+            "p95_ms": 1.705,
+            "p99_ms": 1.937,
+            "min_ms": 1.199,
+            "max_ms": 2.413,
+            "ops_per_sec": 694.78,
+            "recall": null,
+            "total_seconds": 0.144,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 1000,
+            "operation": "insert",
+            "k": null,
+            "params": [],
+            "samples": 50,
+            "mean_ms": 1.856,
+            "p50_ms": 1.807,
+            "p95_ms": 2.246,
+            "p99_ms": 2.775,
+            "min_ms": 1.519,
+            "max_ms": 3.016,
+            "ops_per_sec": 538.693,
+            "recall": null,
+            "total_seconds": 0.093,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 10000,
+            "operation": "search",
+            "k": 10,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 7.659,
+            "p50_ms": 7.545,
+            "p95_ms": 8.625,
+            "p99_ms": 10.121,
+            "min_ms": 7.002,
+            "max_ms": 10.414,
+            "ops_per_sec": 130.571,
+            "recall": 0.999,
+            "total_seconds": 0.768,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 10000,
+            "operation": "filtered",
+            "k": 10,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 7.309,
+            "p50_ms": 7.242,
+            "p95_ms": 8.147,
+            "p99_ms": 8.247,
+            "min_ms": 6.63,
+            "max_ms": 8.349,
+            "ops_per_sec": 136.81,
+            "recall": 0.999,
+            "total_seconds": 0.733,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 10000,
+            "operation": "similar",
+            "k": 10,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 9.585,
+            "p50_ms": 9.437,
+            "p95_ms": 10.55,
+            "p99_ms": 11.389,
+            "min_ms": 8.741,
+            "max_ms": 12.487,
+            "ops_per_sec": 104.326,
+            "recall": 1,
+            "total_seconds": 0.96,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 10000,
+            "operation": "lookup",
+            "k": null,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 1.312,
+            "p50_ms": 1.268,
+            "p95_ms": 1.58,
+            "p99_ms": 1.889,
+            "min_ms": 1.114,
+            "max_ms": 2.587,
+            "ops_per_sec": 762.272,
+            "recall": null,
+            "total_seconds": 0.131,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 10000,
+            "operation": "insert",
+            "k": null,
+            "params": [],
+            "samples": 50,
+            "mean_ms": 1.746,
+            "p50_ms": 1.692,
+            "p95_ms": 1.997,
+            "p99_ms": 2.222,
+            "min_ms": 1.535,
+            "max_ms": 2.232,
+            "ops_per_sec": 572.687,
+            "recall": null,
+            "total_seconds": 0.087,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 100000,
+            "operation": "search",
+            "k": 10,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 32.946,
+            "p50_ms": 36.223,
+            "p95_ms": 59.696,
+            "p99_ms": 63.797,
+            "min_ms": 20.618,
+            "max_ms": 69.274,
+            "ops_per_sec": 30.353,
+            "recall": 1,
+            "total_seconds": 3.297,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 100000,
+            "operation": "filtered",
+            "k": 10,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 32.907,
+            "p50_ms": 32.034,
+            "p95_ms": 35.977,
+            "p99_ms": 50.111,
+            "min_ms": 30.32,
+            "max_ms": 52.024,
+            "ops_per_sec": 30.388,
+            "recall": 1,
+            "total_seconds": 3.293,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 100000,
+            "operation": "similar",
+            "k": 10,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 47.189,
+            "p50_ms": 45.153,
+            "p95_ms": 64.554,
+            "p99_ms": 75.608,
+            "min_ms": 37.88,
+            "max_ms": 79.517,
+            "ops_per_sec": 21.192,
+            "recall": 1,
+            "total_seconds": 4.721,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 100000,
+            "operation": "lookup",
+            "k": null,
+            "params": [],
+            "samples": 100,
+            "mean_ms": 2.672,
+            "p50_ms": 2.503,
+            "p95_ms": 3.997,
+            "p99_ms": 4.746,
+            "min_ms": 1.389,
+            "max_ms": 4.829,
+            "ops_per_sec": 374.186,
+            "recall": null,
+            "total_seconds": 0.268,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 100000,
+            "operation": "insert",
+            "k": null,
+            "params": [],
+            "samples": 50,
+            "mean_ms": 2.049,
+            "p50_ms": 1.893,
+            "p95_ms": 2.883,
+            "p99_ms": 3.263,
+            "min_ms": 1.419,
+            "max_ms": 3.42,
+            "ops_per_sec": 488.125,
+            "recall": null,
+            "total_seconds": 0.103,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 1000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "ef_search": 40
+            },
+            "samples": 100,
+            "mean_ms": 3.202,
+            "p50_ms": 3.055,
+            "p95_ms": 4.238,
+            "p99_ms": 4.584,
+            "min_ms": 2.606,
+            "max_ms": 4.726,
+            "ops_per_sec": 312.289,
+            "recall": 1,
+            "total_seconds": 0.322,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "hnsw"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 1000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "ef_search": 40
+            },
+            "samples": 100,
+            "mean_ms": 2.932,
+            "p50_ms": 2.866,
+            "p95_ms": 3.383,
+            "p99_ms": 3.838,
+            "min_ms": 2.45,
+            "max_ms": 3.847,
+            "ops_per_sec": 341.063,
+            "recall": 1,
+            "total_seconds": 0.294,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "hnsw"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 1000,
+            "operation": "similar",
+            "k": 10,
+            "params": {
+                "ef_search": 40
+            },
+            "samples": 100,
+            "mean_ms": 4.519,
+            "p50_ms": 4.331,
+            "p95_ms": 5.714,
+            "p99_ms": 6.849,
+            "min_ms": 3.902,
+            "max_ms": 8.156,
+            "ops_per_sec": 221.267,
+            "recall": 1,
+            "total_seconds": 0.453,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "hnsw"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 1000,
+            "operation": "lookup",
+            "k": null,
+            "params": {
+                "ef_search": 40
+            },
+            "samples": 100,
+            "mean_ms": 1.972,
+            "p50_ms": 1.534,
+            "p95_ms": 3.351,
+            "p99_ms": 4.096,
+            "min_ms": 1.145,
+            "max_ms": 4.461,
+            "ops_per_sec": 507.21,
+            "recall": null,
+            "total_seconds": 0.197,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "hnsw"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 1000,
+            "operation": "insert",
+            "k": null,
+            "params": {
+                "ef_search": 40
+            },
+            "samples": 50,
+            "mean_ms": 1.764,
+            "p50_ms": 1.705,
+            "p95_ms": 2.072,
+            "p99_ms": 2.298,
+            "min_ms": 1.574,
+            "max_ms": 2.481,
+            "ops_per_sec": 566.869,
+            "recall": null,
+            "total_seconds": 0.088,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "hnsw"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 10000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "ef_search": 40
+            },
+            "samples": 100,
+            "mean_ms": 2.851,
+            "p50_ms": 2.676,
+            "p95_ms": 3.794,
+            "p99_ms": 4.364,
+            "min_ms": 2.23,
+            "max_ms": 4.425,
+            "ops_per_sec": 350.811,
+            "recall": 0.978,
+            "total_seconds": 0.286,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "hnsw"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 10000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "ef_search": 40
+            },
+            "samples": 100,
+            "mean_ms": 2.866,
+            "p50_ms": 2.673,
+            "p95_ms": 4.169,
+            "p99_ms": 4.921,
+            "min_ms": 2.251,
+            "max_ms": 5.149,
+            "ops_per_sec": 348.922,
+            "recall": 0.99,
+            "total_seconds": 0.288,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "hnsw"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 10000,
+            "operation": "similar",
+            "k": 10,
+            "params": {
+                "ef_search": 40
+            },
+            "samples": 100,
+            "mean_ms": 4.29,
+            "p50_ms": 4.09,
+            "p95_ms": 5.064,
+            "p99_ms": 8.075,
+            "min_ms": 3.534,
+            "max_ms": 9.103,
+            "ops_per_sec": 233.106,
+            "recall": 0.992,
+            "total_seconds": 0.43,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "hnsw"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 10000,
+            "operation": "lookup",
+            "k": null,
+            "params": {
+                "ef_search": 40
+            },
+            "samples": 100,
+            "mean_ms": 1.379,
+            "p50_ms": 1.331,
+            "p95_ms": 1.679,
+            "p99_ms": 1.756,
+            "min_ms": 1.132,
+            "max_ms": 2.65,
+            "ops_per_sec": 724.965,
+            "recall": null,
+            "total_seconds": 0.138,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "hnsw"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 10000,
+            "operation": "insert",
+            "k": null,
+            "params": {
+                "ef_search": 40
+            },
+            "samples": 50,
+            "mean_ms": 1.758,
+            "p50_ms": 1.731,
+            "p95_ms": 2.016,
+            "p99_ms": 2.043,
+            "min_ms": 1.56,
+            "max_ms": 2.051,
+            "ops_per_sec": 568.918,
+            "recall": null,
+            "total_seconds": 0.088,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "hnsw"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 100000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "ef_search": 40
+            },
+            "samples": 100,
+            "mean_ms": 3.332,
+            "p50_ms": 3.309,
+            "p95_ms": 3.736,
+            "p99_ms": 4.11,
+            "min_ms": 2.824,
+            "max_ms": 4.236,
+            "ops_per_sec": 300.081,
+            "recall": 0.974,
+            "total_seconds": 0.335,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "hnsw"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 100000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "ef_search": 40
+            },
+            "samples": 100,
+            "mean_ms": 3.694,
+            "p50_ms": 3.593,
+            "p95_ms": 4.419,
+            "p99_ms": 4.953,
+            "min_ms": 3.027,
+            "max_ms": 5.617,
+            "ops_per_sec": 270.738,
+            "recall": 0.979,
+            "total_seconds": 0.371,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "hnsw"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 100000,
+            "operation": "similar",
+            "k": 10,
+            "params": {
+                "ef_search": 40
+            },
+            "samples": 100,
+            "mean_ms": 4.757,
+            "p50_ms": 4.734,
+            "p95_ms": 5.29,
+            "p99_ms": 5.435,
+            "min_ms": 4.163,
+            "max_ms": 5.493,
+            "ops_per_sec": 210.207,
+            "recall": 0.97,
+            "total_seconds": 0.477,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "hnsw"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 100000,
+            "operation": "lookup",
+            "k": null,
+            "params": {
+                "ef_search": 40
+            },
+            "samples": 100,
+            "mean_ms": 1.66,
+            "p50_ms": 1.457,
+            "p95_ms": 2.647,
+            "p99_ms": 3.66,
+            "min_ms": 1.161,
+            "max_ms": 5.106,
+            "ops_per_sec": 602.292,
+            "recall": null,
+            "total_seconds": 0.166,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "hnsw"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 100000,
+            "operation": "insert",
+            "k": null,
+            "params": {
+                "ef_search": 40
+            },
+            "samples": 50,
+            "mean_ms": 1.824,
+            "p50_ms": 1.769,
+            "p95_ms": 2.195,
+            "p99_ms": 2.651,
+            "min_ms": 1.577,
+            "max_ms": 2.855,
+            "ops_per_sec": 548.198,
+            "recall": null,
+            "total_seconds": 0.091,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "hnsw"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 1000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "probes": 10
+            },
+            "samples": 100,
+            "mean_ms": 3.23,
+            "p50_ms": 3.202,
+            "p95_ms": 3.743,
+            "p99_ms": 3.901,
+            "min_ms": 2.78,
+            "max_ms": 3.971,
+            "ops_per_sec": 309.642,
+            "recall": 1,
+            "total_seconds": 0.325,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "ivfflat"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 1000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "probes": 10
+            },
+            "samples": 100,
+            "mean_ms": 3.222,
+            "p50_ms": 3.171,
+            "p95_ms": 3.767,
+            "p99_ms": 4.805,
+            "min_ms": 2.657,
+            "max_ms": 7.283,
+            "ops_per_sec": 310.413,
+            "recall": 1,
+            "total_seconds": 0.322,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "ivfflat"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 1000,
+            "operation": "similar",
+            "k": 10,
+            "params": {
+                "probes": 10
+            },
+            "samples": 100,
+            "mean_ms": 4.674,
+            "p50_ms": 4.506,
+            "p95_ms": 5.423,
+            "p99_ms": 7.403,
+            "min_ms": 3.968,
+            "max_ms": 8.696,
+            "ops_per_sec": 213.962,
+            "recall": 1,
+            "total_seconds": 0.469,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "ivfflat"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 1000,
+            "operation": "lookup",
+            "k": null,
+            "params": {
+                "probes": 10
+            },
+            "samples": 100,
+            "mean_ms": 1.352,
+            "p50_ms": 1.295,
+            "p95_ms": 1.675,
+            "p99_ms": 1.952,
+            "min_ms": 1.098,
+            "max_ms": 2.141,
+            "ops_per_sec": 739.503,
+            "recall": null,
+            "total_seconds": 0.135,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "ivfflat"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 1000,
+            "operation": "insert",
+            "k": null,
+            "params": {
+                "probes": 10
+            },
+            "samples": 50,
+            "mean_ms": 2.069,
+            "p50_ms": 1.856,
+            "p95_ms": 3.078,
+            "p99_ms": 3.553,
+            "min_ms": 1.587,
+            "max_ms": 3.588,
+            "ops_per_sec": 483.242,
+            "recall": null,
+            "total_seconds": 0.104,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "ivfflat"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 10000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "probes": 10
+            },
+            "samples": 100,
+            "mean_ms": 4.641,
+            "p50_ms": 4.646,
+            "p95_ms": 5.372,
+            "p99_ms": 5.714,
+            "min_ms": 3.792,
+            "max_ms": 7.913,
+            "ops_per_sec": 215.462,
+            "recall": 0.998,
+            "total_seconds": 0.466,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "ivfflat"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 10000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "probes": 10
+            },
+            "samples": 100,
+            "mean_ms": 3.221,
+            "p50_ms": 3.177,
+            "p95_ms": 3.702,
+            "p99_ms": 3.939,
+            "min_ms": 2.776,
+            "max_ms": 4.176,
+            "ops_per_sec": 310.426,
+            "recall": 0.999,
+            "total_seconds": 0.323,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "ivfflat"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 10000,
+            "operation": "similar",
+            "k": 10,
+            "params": {
+                "probes": 10
+            },
+            "samples": 100,
+            "mean_ms": 7.775,
+            "p50_ms": 6.828,
+            "p95_ms": 11.232,
+            "p99_ms": 12.498,
+            "min_ms": 5.581,
+            "max_ms": 13.325,
+            "ops_per_sec": 128.622,
+            "recall": 0.999,
+            "total_seconds": 0.779,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "ivfflat"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 10000,
+            "operation": "lookup",
+            "k": null,
+            "params": {
+                "probes": 10
+            },
+            "samples": 100,
+            "mean_ms": 2.302,
+            "p50_ms": 2.221,
+            "p95_ms": 3.377,
+            "p99_ms": 4.066,
+            "min_ms": 1.323,
+            "max_ms": 4.234,
+            "ops_per_sec": 434.442,
+            "recall": null,
+            "total_seconds": 0.231,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "ivfflat"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 10000,
+            "operation": "insert",
+            "k": null,
+            "params": {
+                "probes": 10
+            },
+            "samples": 50,
+            "mean_ms": 1.892,
+            "p50_ms": 1.841,
+            "p95_ms": 2.343,
+            "p99_ms": 2.413,
+            "min_ms": 1.582,
+            "max_ms": 2.446,
+            "ops_per_sec": 528.664,
+            "recall": null,
+            "total_seconds": 0.095,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "ivfflat"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 100000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "probes": 10
+            },
+            "samples": 100,
+            "mean_ms": 4.782,
+            "p50_ms": 4.681,
+            "p95_ms": 5.535,
+            "p99_ms": 5.846,
+            "min_ms": 4.084,
+            "max_ms": 8.04,
+            "ops_per_sec": 209.129,
+            "recall": 0.971,
+            "total_seconds": 0.48,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "ivfflat"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 100000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "probes": 10
+            },
+            "samples": 100,
+            "mean_ms": 4.452,
+            "p50_ms": 4.431,
+            "p95_ms": 4.934,
+            "p99_ms": 5.941,
+            "min_ms": 3.438,
+            "max_ms": 6.741,
+            "ops_per_sec": 224.623,
+            "recall": 0.974,
+            "total_seconds": 0.447,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "ivfflat"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 100000,
+            "operation": "similar",
+            "k": 10,
+            "params": {
+                "probes": 10
+            },
+            "samples": 100,
+            "mean_ms": 7.036,
+            "p50_ms": 6.537,
+            "p95_ms": 9.866,
+            "p99_ms": 10.218,
+            "min_ms": 5.398,
+            "max_ms": 11.463,
+            "ops_per_sec": 142.132,
+            "recall": 0.975,
+            "total_seconds": 0.705,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "ivfflat"
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 100000,
+            "operation": "lookup",
+            "k": null,
+            "params": {
+                "probes": 10
+            },
+            "samples": 100,
+            "mean_ms": 1.367,
+            "p50_ms": 1.328,
+            "p95_ms": 1.691,
+            "p99_ms": 1.979,
+            "min_ms": 1.125,
+            "max_ms": 2.264,
+            "ops_per_sec": 731.625,
+            "recall": null,
+            "total_seconds": 0.137,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "ivfflat"
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 100000,
+            "operation": "insert",
+            "k": null,
+            "params": {
+                "probes": 10
+            },
+            "samples": 50,
+            "mean_ms": 1.723,
+            "p50_ms": 1.682,
+            "p95_ms": 2.009,
+            "p99_ms": 2.171,
+            "min_ms": 1.509,
+            "max_ms": 2.251,
+            "ops_per_sec": 580.531,
+            "recall": null,
+            "total_seconds": 0.086,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "ivfflat"
+                },
+                "warmup": 10
+            }
+        }
+    ]
+}

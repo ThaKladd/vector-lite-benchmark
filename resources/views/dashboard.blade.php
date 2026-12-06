@@ -44,6 +44,10 @@
         <button type="button" data-value="log">log</button>
         <button type="button" data-value="linear">linear</button>
     </span></label>
+    <label>Parameter sweeps <span class="seg" data-filter="sweeps">
+        <button type="button" data-value="hide">hide</button>
+        <button type="button" data-value="show">show</button>
+    </span></label>
 </div>
 
 <div class="tiles" id="tiles"></div>

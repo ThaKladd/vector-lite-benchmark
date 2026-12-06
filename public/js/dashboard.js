@@ -15,6 +15,7 @@ function init(data) {
     op: params.get('op') || 'search',
     metric: params.get('metric') || 'p50',
     scale: params.get('scale') || 'log',
+    sweeps: params.get('sweeps') || 'hide',
   };
 
   // Filter controls (one row above everything they scope)
@@ -67,19 +68,23 @@ function init(data) {
       seg.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(String(state[seg.dataset.filter]) === b.dataset.value)));
     });
 
-    const current = rows.filter((r) => r.size === state.size && r.op === state.op);
+    // Sweep rows (non-default parameters) only when asked for; the recall chart always has them.
+    const visible = (r) => state.sweeps === 'show' || !r.sweep;
+    const current = rows.filter((r) => r.size === state.size && r.op === state.op && visible(r));
     const m = state.metric;
     const sizeText = fmt.num(state.size) + ' documents';
 
-    // Tiles: the fastest variant of each backend
+    // Tiles: the fastest default-settings variant of each backend that still
+    // finds most true neighbours (recall >= 0.9; lookups/inserts have none).
+    const minRecall = 0.9;
     const tiles = document.getElementById('tiles');
     tiles.replaceChildren();
     for (const b of backends) {
-      const mine = current.filter((r) => r.backend === b.key && r[m] != null).sort((x, y) => x[m] - y[m]);
+      const mine = current.filter((r) => r.backend === b.key && r[m] != null && !r.sweep && (r.recall == null || r.recall >= minRecall)).sort((x, y) => x[m] - y[m]);
       const tile = document.createElement('div'); tile.className = 'tile';
       const label = document.createElement('div'); label.className = 'label';
       const sw = document.createElement('i'); sw.className = `sw s${b.slot}`;
-      label.append(sw, document.createTextNode(b.label + ' · fastest'));
+      label.append(sw, document.createTextNode(b.label + ' · fastest' + (recallOps.includes(state.op) ? ` at recall ≥ ${minRecall}` : '')));
       const value = document.createElement('div'); value.className = 'value';
       const sub = document.createElement('div'); sub.className = 'sub';
       if (mine.length) {
@@ -87,7 +92,7 @@ function init(data) {
         sub.textContent = mine[0].variantLabel + (mine[0].recall != null ? ` · recall ${fmt.recall(mine[0].recall)}` : '');
       } else {
         value.textContent = '–';
-        sub.textContent = 'not measured at this size';
+        sub.textContent = current.some((r) => r.backend === b.key) ? `no variant reaches recall ${minRecall}` : 'not measured at this size';
       }
       tile.append(label, value, sub);
       tiles.appendChild(tile);
@@ -130,7 +135,7 @@ function init(data) {
   // Heatmap table: variants × sizes, shaded on a log scale of the chosen metric
   function renderScaling() {
     const m = state.metric;
-    const opRows = rows.filter((r) => r.op === state.op && r[m] != null);
+    const opRows = rows.filter((r) => r.op === state.op && r[m] != null && (state.sweeps === 'show' || !r.sweep));
     const sizes = [...new Set(opRows.map((r) => r.size))].sort((a, b) => a - b);
     document.getElementById('scaling-desc').textContent = `${state.op}, ${metricName[m]} latency per corpus size (darker = slower)` + (recallOps.includes(state.op) ? ', recall underneath.' : '.');
     const container = document.getElementById('table-scaling');

@@ -50,6 +50,7 @@ class ResultsView
                 'variant' => $r->variant,
                 'variantLabel' => $variantLabel.($paramText ? " ({$paramText})" : ''),
                 'short' => $r->variant.($paramText ? " {$paramText}" : ''),
+                'sweep' => $params !== [],
                 'size' => $r->size,
                 'op' => $r->operation,
                 'k' => $r->k,

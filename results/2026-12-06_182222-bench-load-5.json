@@ -1,11 +1,11 @@
 {
     "run": {
         "id": 5,
-        "command": "php artisan bench:load --backend='vectorlite' --backend='pgvector' --backend='libsql' --size='1000' --batch='1000'",
+        "command": "php artisan bench:load vectorlite pgvector libsql --size=1000 --batch=1000",
         "label": null,
-        "status": "running",
+        "status": "failed",
         "started_at": "2026-12-06T18:22:22+00:00",
-        "finished_at": null
+        "finished_at": "2026-12-06T18:22:29+00:00"
     },
     "environment": {
         "php": "8.5.7",

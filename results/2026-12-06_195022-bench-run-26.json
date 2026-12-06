@@ -3,9 +3,9 @@
         "id": 26,
         "command": "php artisan bench:run --backend=vectorlite --variant=cluster-ffi-idx '--label=vector-lite clustered + index on document_cluster_id'",
         "label": "vector-lite clustered + index on document_cluster_id",
-        "status": "running",
+        "status": "done",
         "started_at": "2026-12-06T19:50:22+00:00",
-        "finished_at": null
+        "finished_at": "2026-12-06T19:50:39+00:00"
     },
     "environment": {
         "php": "8.5.7",

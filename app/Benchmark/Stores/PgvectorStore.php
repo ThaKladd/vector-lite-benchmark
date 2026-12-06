@@ -166,6 +166,14 @@ class PgvectorStore extends VectorStore
             default => null,
         };
 
+        // 768-dim vectors are stored out of line (TOAST), so the planner thinks
+        // a sequential scan of a 10k table is cheap and skips the vector index
+        // (it does use it at 100k). The index variants exist to measure the
+        // index: keep the planner on it, as pgvector's FAQ suggests.
+        if (in_array($this->variant, ['hnsw', 'ivfflat'], true)) {
+            $db->statement('SET enable_seqscan = off');
+        }
+
         // Load the table, its TOASTed vectors and its indexes into shared
         // buffers, so the first measured operation is not a cold read.
         $table = $this->table($size);

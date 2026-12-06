@@ -50,13 +50,26 @@ class BenchReadme extends Command
                 $out[] = '| '.$byOp->first()->backendLabel().' | '.$byOp->first()->variantLabel().' | '.implode(' | ', $cells).' |';
             }
 
-            $builds = $rows->whereIn('operation', ['load', 'index'])->sortBy(fn ($r) => array_search($r->backend, array_keys(config('benchmark.backends'))).$r->operation);
+            $builds = $rows->whereIn('operation', ['load', 'index']);
             if ($builds->isNotEmpty()) {
                 $out[] = '';
-                $out[] = 'Loading '.number_format($size).' documents: '.$builds->map(fn ($r) => $r->operation === 'load'
-                    ? sprintf('%s bulk insert %s (%s docs/s)', $r->backendLabel(), self::seconds($r->total_seconds), number_format($r->ops_per_sec))
-                    : sprintf('%s %s', $r->extra['name'] ?? $r->variant, self::seconds($r->total_seconds))
-                )->implode(', ').'.';
+                $out[] = 'Loading '.number_format($size).' documents:';
+                $out[] = '';
+                $out[] = '| Backend | Bulk insert | Index build |';
+                $out[] = '| --- | ---: | --- |';
+                foreach (array_keys(config('benchmark.backends')) as $backend) {
+                    $mine = $builds->where('backend', $backend);
+                    if ($mine->isEmpty()) {
+                        continue;
+                    }
+                    $load = $mine->firstWhere('operation', 'load');
+                    $out[] = sprintf(
+                        '| %s | %s | %s |',
+                        $mine->first()->backendLabel(),
+                        $load ? sprintf('%s (%s docs/s)', self::seconds($load->total_seconds), number_format($load->ops_per_sec)) : '–',
+                        $mine->where('operation', 'index')->map(fn ($r) => ($r->extra['name'] ?? $r->variant).' '.self::seconds($r->total_seconds))->implode(', ') ?: '–'
+                    );
+                }
             }
         }
 

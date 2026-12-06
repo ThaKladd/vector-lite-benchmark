@@ -1,0 +1,220 @@
+{
+    "run": {
+        "id": 30,
+        "command": "php artisan bench:load milvus --size=10000,100000 --batch=1000 '--label=milvus load'",
+        "label": "milvus load",
+        "status": "done",
+        "started_at": "2026-12-06T19:57:19+00:00",
+        "finished_at": "2026-12-06T20:00:34+00:00"
+    },
+    "environment": {
+        "php": "8.5.7",
+        "laravel": "13.45.0",
+        "vector_lite": "v0.5.1",
+        "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cpu_cores": 24,
+        "memory": "30.9 GB",
+        "ffi_extension": true,
+        "embedding_model": "text-embedding-nomic-embed-text-v1.5",
+        "dimensions": 768,
+        "dataset": "AG News",
+        "git": "ebe8f91"
+    },
+    "results": [
+        {
+            "backend": "milvus",
+            "variant": "bulk",
+            "size": 10000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 10000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 2010.741,
+            "recall": null,
+            "total_seconds": 4.973,
+            "peak_memory_mb": 60,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                }
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 10000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 3.07,
+            "peak_memory_mb": 60,
+            "extra": {
+                "name": "FLAT (brute force) + load"
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 10000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 3.069,
+            "peak_memory_mb": 60,
+            "extra": {
+                "name": "HNSW index + load",
+                "m": 16,
+                "ef_construction": 64
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 10000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 3.061,
+            "peak_memory_mb": 60,
+            "extra": {
+                "name": "IVF_FLAT index + load",
+                "nlist": 10
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "bulk",
+            "size": 100000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 100000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 2102.366,
+            "recall": null,
+            "total_seconds": 47.565,
+            "peak_memory_mb": 62,
+            "extra": {
+                "store": {
+                    "milvus": "v3.0.7",
+                    "url": "http://milvus:19530",
+                    "collection": "exact"
+                }
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "exact",
+            "size": 100000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 3.558,
+            "peak_memory_mb": 62,
+            "extra": {
+                "name": "FLAT (brute force) + load"
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "hnsw",
+            "size": 100000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 7.186,
+            "peak_memory_mb": 62,
+            "extra": {
+                "name": "HNSW index + load",
+                "m": 16,
+                "ef_construction": 64
+            }
+        },
+        {
+            "backend": "milvus",
+            "variant": "ivfflat",
+            "size": 100000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 6.604,
+            "peak_memory_mb": 62,
+            "extra": {
+                "name": "IVF_FLAT index + load",
+                "nlist": 100
+            }
+        }
+    ]
+}

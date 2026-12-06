@@ -3,9 +3,9 @@
         "id": 25,
         "command": "php artisan bench:run --backend=pinecone '--label=Pinecone serverless (aws us-east-1), all sizes'",
         "label": "Pinecone serverless (aws us-east-1), all sizes",
-        "status": "running",
+        "status": "done",
         "started_at": "2026-12-06T19:41:01+00:00",
-        "finished_at": null
+        "finished_at": "2026-12-06T19:50:22+00:00"
     },
     "environment": {
         "php": "8.5.7",

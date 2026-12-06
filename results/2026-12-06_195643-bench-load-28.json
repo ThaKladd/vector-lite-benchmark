@@ -3,9 +3,9 @@
         "id": 28,
         "command": "php artisan bench:load milvus --size=1000 --batch=1000 '--label=milvus load 1k'",
         "label": "milvus load 1k",
-        "status": "running",
+        "status": "done",
         "started_at": "2026-12-06T19:56:43+00:00",
-        "finished_at": null
+        "finished_at": "2026-12-06T19:56:56+00:00"
     },
     "environment": {
         "php": "8.5.7",
