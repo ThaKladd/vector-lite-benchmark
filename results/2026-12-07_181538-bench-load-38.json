@@ -1,0 +1,200 @@
+{
+    "run": {
+        "id": 38,
+        "command": "php artisan bench:load vectorlite --size=1000,10000,100000 --batch=1000 --fresh '--label=vector-lite 1.0 load'",
+        "label": "vector-lite 1.0 load",
+        "status": "running",
+        "started_at": "2026-12-07T18:15:38+00:00",
+        "finished_at": null
+    },
+    "environment": {
+        "php": "8.5.7",
+        "laravel": "13.45.0",
+        "vector_lite": "v1.0.0",
+        "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cpu_cores": 24,
+        "memory": "30.9 GB",
+        "ffi_extension": true,
+        "embedding_model": "text-embedding-nomic-embed-text-v1.5",
+        "dimensions": 768,
+        "dataset": "AG News",
+        "git": "9145633"
+    },
+    "results": [
+        {
+            "backend": "vectorlite",
+            "variant": "bulk",
+            "size": 1000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 1000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 11422.718,
+            "recall": null,
+            "total_seconds": 0.088,
+            "peak_memory_mb": 48,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.0.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": true,
+                    "sqlite_extension": true,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                }
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "cluster",
+            "size": 1000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 0.032,
+            "peak_memory_mb": 48,
+            "extra": {
+                "name": "vector-lite clusters",
+                "clusters": 3,
+                "clusters_size": 500,
+                "clustering_dimensions": 64
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "bulk",
+            "size": 10000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 10000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 13819.752,
+            "recall": null,
+            "total_seconds": 0.724,
+            "peak_memory_mb": 48,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.0.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": true,
+                    "sqlite_extension": true,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                }
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "cluster",
+            "size": 10000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 0.266,
+            "peak_memory_mb": 48,
+            "extra": {
+                "name": "vector-lite clusters",
+                "clusters": 30,
+                "clusters_size": 500,
+                "clustering_dimensions": 64
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "bulk",
+            "size": 100000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 100000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 10682.868,
+            "recall": null,
+            "total_seconds": 9.361,
+            "peak_memory_mb": 48,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.0.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": true,
+                    "sqlite_extension": true,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                }
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "cluster",
+            "size": 100000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 3.813,
+            "peak_memory_mb": 48,
+            "extra": {
+                "name": "vector-lite clusters",
+                "clusters": 343,
+                "clusters_size": 500,
+                "clustering_dimensions": 64
+            }
+        }
+    ]
+}

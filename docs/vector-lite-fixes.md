@@ -4,6 +4,28 @@ Notes from benchmarking `thakladd/vector-lite` **v0.5.1** (file and line referen
 
 The "before" numbers are the runs listed at the bottom; after the fixes, rerun the vector-lite part and compare (see *Rerunning after the fixes*).
 
+## Status in v1.0.0 (2026-12-07): all fixed
+
+vector-lite 1.0 addresses every item below. The benchmark now uses the real API everywhere (the workarounds for #1 and #2 are gone) and was rerun on the same machine and data. 100k documents unless noted; p50 latency:
+
+| # | Item | v0.5.1 | v1.0.0 |
+| --- | --- | --- | --- |
+| 1 | `filterByClosestClusters()` | returns no rows | works; the benchmark's clustered variants use it |
+| 2 | cluster search with a model excludes the wrong cluster | workaround needed | fixed (`similar` uses `filterByClosestClusters()->bestByVector($document)`) |
+| 3 | `findBestVectorMatch()` on SQLite | result thrown away | fixed (not measured separately) |
+| 4 | `CACHE_DRIVER` writes the cache per row | yes | own `VECTOR_LITE_CACHE_DRIVER`, written once per request |
+| 5 | cluster id index on SQLite | missing (65 ms, 18.6 ms with it) | in the migrations; clustered search 8.5 ms |
+| 6 | cluster vectors are seeds, not centroids | recall 0.25 (3 clusters), 0.73 (100) | k-means centroids: 0.53 (3), 0.97 (100); default √n clusters: 0.84 in 8.5 ms |
+| 7 | rebuilding clusters | 6.0 min, 1,328 clusters | 3.8 s, 343 clusters |
+| 8 | insert spikes with clusters | p99 44.6 ms | p99 1.9 ms (C in SQLite), 0.44 ms (FFI) |
+| 9 | PHP 8× slower than FFI, FFI off by default | FFI 172 ms, PHP 1.38 s | FFI on by default (115 ms), and C inside SQLite without FFI (69 ms); PHP 878 ms |
+| 10 | `COSIM_CACHE` unbounded | out of memory at 4 GB | bounded: 79 MB peak, warm search 934 ms |
+| 11 | SQL functions on the default connection only, config snapshot | yes | registered on every SQLite connection; config read when used |
+
+What 1.0 leaves open, from these runs: the default 64-dim reduced clustering vectors route searches less well than the full vectors on these 768-dim embeddings. At 100k and the default √n clusters, recall is 0.84 with 64 dims, 0.93 with 256 and 0.95 with the full vectors, at the same 8-10 ms (`cluster-ext`, `cluster-ext-d256`, `cluster-ext-full`). Clustering on the full vectors was also as fast to build (5.7 s) and to load (6.9 s, no reduction), so it may be the better default once the math runs in C.
+
+Runs: #38 (load), #39 (every variant), #40 (clusters sweep), #41/#42 (loads of the 256-dim and full-vector layouts), #43/#44 (their runs and sweep). The site's **vector-lite versions** page compares them with the baseline.
+
 ---
 
 ## Bugs

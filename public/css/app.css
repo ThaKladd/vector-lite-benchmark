@@ -202,6 +202,14 @@ td.heat small { display: block; opacity: .85; }
 .chart .s3 { fill: var(--series-3); } .chart .s4 { fill: var(--series-4); }
 .chart .s5 { fill: var(--series-5); }
 .chart .ring { stroke: var(--surface-1); stroke-width: 2; }
+/* "before" in a before/after chart: a hollow ring in secondary ink, so it is told apart by shape, not only colour */
+.chart .before { fill: var(--surface-1); stroke: var(--text-secondary); stroke-width: 2; }
+.chart .connector { stroke: var(--axis); stroke-width: 2; }
+.chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.chart .line.s0 { stroke: var(--text-secondary); stroke-dasharray: 4 3; }
+.chart .line.s1 { stroke: var(--series-1); }
+.chart .s0 { fill: var(--text-secondary); }
+.sw.before { background: var(--surface-1); border: 2px solid var(--text-secondary); border-radius: 50%; }
 .empty { padding: 2rem 1rem; text-align: center; color: var(--text-secondary); }
 
 .tooltip {
@@ -223,3 +231,4 @@ details.tableview summary { cursor: pointer; color: var(--text-secondary); font-
 .kv dt { color: var(--text-secondary); }
 .kv dd { margin: 0; }
 .pagination { display: flex; gap: .5rem; margin-top: 1rem; }
+.sw.dot { border-radius: 50%; }

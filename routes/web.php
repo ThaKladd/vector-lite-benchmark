@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CompareController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\RunController;
 use App\Http\Controllers\StatusController;
@@ -7,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 // A local tool: the run pages start shell processes, so never expose this publicly.
 Route::get('/', DashboardController::class)->name('dashboard');
+Route::get('/compare', CompareController::class)->name('compare');
 Route::get('/status', StatusController::class)->name('status');
 Route::get('/runs', [RunController::class, 'index'])->name('runs.index');
 Route::get('/runs/new', [RunController::class, 'create'])->name('runs.create');

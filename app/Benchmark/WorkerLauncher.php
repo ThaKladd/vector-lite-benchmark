@@ -20,7 +20,7 @@ class WorkerLauncher
     public static function run(string $backend, ?string $variant, int $size, array $options, callable $output, ?BenchmarkRun $run = null): int
     {
         if ($backend === 'vectorlite') {
-            $path = Stores\VectorLiteStore::databasePath($size);
+            $path = Stores\VectorLiteStore::databasePath($size, Registry::layout($backend, $variant));
             if (! is_file($path)) {
                 @mkdir(dirname($path), 0775, true);
                 touch($path);

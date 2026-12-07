@@ -69,12 +69,16 @@ return [
 
         'vectorlite' => [
             'label' => 'vector-lite',
-            'description' => 'SQLite + vector-lite (thakladd/vector-lite), in-process: cosine similarity as a SQLite function written in PHP (or C through FFI).',
+            'description' => 'SQLite + vector-lite (thakladd/vector-lite), in-process: cosine similarity as an SQLite function, in C inside SQLite (1.0 default), in PHP calling C through FFI, or in plain PHP.',
             'store' => VectorLiteStore::class,
+            // Every variant names all three switches, so .env never decides.
+            // VECTOR_LITE_SQLITE_EXTENSION: COSIM as a C function inside SQLite (new in 1.0).
+            // VECTOR_LITE_FFI_ENABLED: COSIM in PHP, calling C through FFI.
+            // Neither: COSIM in plain PHP (with COSIM_CACHE when USE_CACHED_COSIM).
             'variants' => [
                 'php' => [
                     'label' => 'brute force (PHP)',
-                    'env' => ['VECTOR_LITE_USE_CACHED_COSIM' => false, 'VECTOR_LITE_FFI_ENABLED' => false],
+                    'env' => ['VECTOR_LITE_SQLITE_EXTENSION' => false, 'VECTOR_LITE_USE_CACHED_COSIM' => false, 'VECTOR_LITE_FFI_ENABLED' => false],
                     'params' => ['clusters' => 0],
                 ],
                 // COSIM_CACHE keeps unpacked vectors and dot products in static
@@ -83,37 +87,63 @@ return [
                 // like a long-running worker (queue, Octane) would.
                 'php-cache' => [
                     'label' => 'brute force (PHP, COSIM_CACHE, cold)',
-                    'env' => ['VECTOR_LITE_USE_CACHED_COSIM' => true, 'VECTOR_LITE_FFI_ENABLED' => false],
+                    'env' => ['VECTOR_LITE_SQLITE_EXTENSION' => false, 'VECTOR_LITE_USE_CACHED_COSIM' => true, 'VECTOR_LITE_FFI_ENABLED' => false],
                     'params' => ['clusters' => 0, 'flush_cache' => 1],
                 ],
                 'php-cache-warm' => [
                     'label' => 'brute force (PHP, COSIM_CACHE, warm process)',
-                    'env' => ['VECTOR_LITE_USE_CACHED_COSIM' => true, 'VECTOR_LITE_FFI_ENABLED' => false],
+                    'env' => ['VECTOR_LITE_SQLITE_EXTENSION' => false, 'VECTOR_LITE_USE_CACHED_COSIM' => true, 'VECTOR_LITE_FFI_ENABLED' => false],
                     'params' => ['clusters' => 0, 'flush_cache' => 0],
                 ],
                 'ffi' => [
                     'label' => 'brute force (C via FFI)',
-                    'env' => ['VECTOR_LITE_USE_CACHED_COSIM' => false, 'VECTOR_LITE_FFI_ENABLED' => true],
+                    'env' => ['VECTOR_LITE_SQLITE_EXTENSION' => false, 'VECTOR_LITE_USE_CACHED_COSIM' => false, 'VECTOR_LITE_FFI_ENABLED' => true],
                     'params' => ['clusters' => 0],
                 ],
+                'ext' => [
+                    'label' => 'brute force (C in SQLite)',
+                    'env' => ['VECTOR_LITE_SQLITE_EXTENSION' => true, 'VECTOR_LITE_USE_CACHED_COSIM' => true, 'VECTOR_LITE_FFI_ENABLED' => true],
+                    'params' => ['clusters' => 0],
+                ],
+                // "clusters": how many of the closest clusters to search; "sqrt"
+                // is filterByClosestClusters() without a number (1.0's default:
+                // the square root of the number of clusters).
                 'cluster' => [
                     'label' => 'clustered (PHP)',
-                    'env' => ['VECTOR_LITE_USE_CACHED_COSIM' => true, 'VECTOR_LITE_FFI_ENABLED' => false],
-                    'params' => ['clusters' => 3, 'flush_cache' => 1],
+                    'env' => ['VECTOR_LITE_SQLITE_EXTENSION' => false, 'VECTOR_LITE_USE_CACHED_COSIM' => true, 'VECTOR_LITE_FFI_ENABLED' => false],
+                    'params' => ['clusters' => 'sqrt', 'flush_cache' => 1],
                 ],
                 'cluster-ffi' => [
                     'label' => 'clustered (C via FFI)',
-                    'env' => ['VECTOR_LITE_USE_CACHED_COSIM' => false, 'VECTOR_LITE_FFI_ENABLED' => true],
-                    'params' => ['clusters' => 3],
+                    'env' => ['VECTOR_LITE_SQLITE_EXTENSION' => false, 'VECTOR_LITE_USE_CACHED_COSIM' => false, 'VECTOR_LITE_FFI_ENABLED' => true],
+                    'params' => ['clusters' => 'sqrt'],
                 ],
-                // vector-lite:cluster's migration (foreignId()->constrained())
-                // creates no index on SQLite, so the cluster filter scans the
-                // whole table. Same search with that one index added.
-                'cluster-ffi-idx' => [
-                    'label' => 'clustered (C via FFI) + cluster id index',
-                    'env' => ['VECTOR_LITE_USE_CACHED_COSIM' => false, 'VECTOR_LITE_FFI_ENABLED' => true],
-                    'params' => ['clusters' => 3, 'cluster_index' => 1],
+                'cluster-ext' => [
+                    'label' => 'clustered (C in SQLite)',
+                    'env' => ['VECTOR_LITE_SQLITE_EXTENSION' => true, 'VECTOR_LITE_USE_CACHED_COSIM' => true, 'VECTOR_LITE_FFI_ENABLED' => true],
+                    'params' => ['clusters' => 'sqrt'],
                 ],
+                // The same, on a database clustered another way (see "layouts").
+                'cluster-ext-d256' => [
+                    'label' => 'clustered (C in SQLite), 256-dim clustering vectors',
+                    'layout' => 'd256',
+                    'env' => ['VECTOR_LITE_SQLITE_EXTENSION' => true, 'VECTOR_LITE_USE_CACHED_COSIM' => true, 'VECTOR_LITE_FFI_ENABLED' => true],
+                    'params' => ['clusters' => 'sqrt'],
+                ],
+                'cluster-ext-full' => [
+                    'label' => 'clustered (C in SQLite), full 768-dim vectors',
+                    'layout' => 'full',
+                    'env' => ['VECTOR_LITE_SQLITE_EXTENSION' => true, 'VECTOR_LITE_USE_CACHED_COSIM' => true, 'VECTOR_LITE_FFI_ENABLED' => true],
+                    'params' => ['clusters' => 'sqrt'],
+                ],
+            ],
+            // Clustering settings are fixed when a table is clustered, so each
+            // layout is its own database file (database/vectorlite/{size}-{layout}.sqlite),
+            // loaded with `bench:load vectorlite --variant=<a variant using it>`.
+            // Without a layout: vector-lite's defaults (64-dim RPM-reduced vectors).
+            'layouts' => [
+                'd256' => ['VECTOR_LITE_CLUSTERING_DIMENSIONS' => 256],
+                'full' => ['VECTOR_LITE_USE_CLUSTERING_DIMENSIONS' => false],
             ],
         ],
 

@@ -14,17 +14,17 @@ use ThaKladd\VectorLite\VectorLite;
  * vector-lite on SQLite, used the way an application would: through the
  * Document VectorModel and vector-lite's query builder.
  *
- * Every size has its own database file (database/vectorlite/{size}.sqlite).
- * The worker process makes it the default connection before Laravel boots
- * (DB_CONNECTION=vectorlite, VECTORLITE_DATABASE=...), because vector-lite
- * registers COSIM/COSIM_CACHE on the default connection. That is also why each
- * variant runs in its own process: vector-lite snapshots its config once.
+ * Every size has its own database file (database/vectorlite/{size}.sqlite),
+ * which the worker makes the default connection (DB_CONNECTION=vectorlite,
+ * VECTORLITE_DATABASE=...). vector-lite 0.5 needed that, since it registered
+ * COSIM on the default connection only and read its config once; 1.0 does
+ * neither, but one process per variant still keeps every run clean.
  */
 class VectorLiteStore extends VectorStore
 {
-    public static function databasePath(int $size): string
+    public static function databasePath(int $size, ?string $layout = null): string
     {
-        return database_path("vectorlite/{$size}.sqlite");
+        return database_path('vectorlite/'.$size.($layout ? "-{$layout}" : '').'.sqlite');
     }
 
     public function unavailableReason(): ?string
@@ -43,9 +43,10 @@ class VectorLiteStore extends VectorStore
             'sqlite' => DB::selectOne('select sqlite_version() as v')->v,
             'php' => PHP_VERSION,
             'ffi' => VectorLiteFfi::isAvailable(),
+            'sqlite_extension' => (bool) config('vector-lite.sqlite_extension'),
             'cached_cosim' => (bool) config('vector-lite.use_cached_cosim'),
             'clusters_size' => config('vector-lite.clusters_size'),
-            'clustering_dimensions' => config('vector-lite.clustering_dimensions'),
+            'clustering_dimensions' => config('vector-lite.use_clustering_dimensions') ? config('vector-lite.clustering_dimensions') : 'full',
         ];
     }
 
@@ -62,8 +63,10 @@ class VectorLiteStore extends VectorStore
     {
         Schema::dropIfExists('documents');
         Schema::dropIfExists('document_clusters');
+        Schema::dropIfExists('vector_lite_cluster_versions');
 
-        // Same shape as vector-lite's vector-lite:make + vector-lite:cluster migrations.
+        // Same shape as vector-lite 1.0's vector-lite:make + vector-lite:cluster
+        // migrations, including the cluster id index and the versions table.
         Schema::create('document_clusters', function (Blueprint $table) {
             $table->id();
             $table->vectorLiteCluster('vector');
@@ -77,8 +80,13 @@ class VectorLiteStore extends VectorStore
             $table->string('title');
             $table->text('body');
             $table->vectorLite('vector', dimensions: config('benchmark.dimensions'));
-            $table->foreignId('document_cluster_id')->nullable()->constrained();
-            $table->float('document_cluster_match')->nullable();
+            $table->foreignId('document_cluster_id')->nullable()->index()->constrained();
+            $table->double('document_cluster_match')->nullable();
+        });
+
+        Schema::create('vector_lite_cluster_versions', function (Blueprint $table) {
+            $table->string('cluster_table')->primary();
+            $table->unsignedBigInteger('version')->default(0);
         });
 
         DB::statement('VACUUM');
@@ -115,7 +123,8 @@ class VectorLiteStore extends VectorStore
             return [];
         }
 
-        $log('Clustering with vector-lite (clusters_size='.config('vector-lite.clusters_size').', '.config('vector-lite.clustering_dimensions').' dims)...');
+        $dims = config('vector-lite.use_clustering_dimensions') ? config('vector-lite.clustering_dimensions') : config('benchmark.dimensions').' (full)';
+        $log('Clustering with vector-lite (clusters_size='.config('vector-lite.clusters_size').", {$dims} dims)...");
         $start = hrtime(true);
         $done = 0;
         $clustered = (new VectorLite(new Document))->rebuildClusters(function () use (&$done, $size, $log) {
@@ -131,9 +140,9 @@ class VectorLiteStore extends VectorStore
 
         return [[
             'variant' => 'cluster',
-            'name' => 'vector-lite clusters',
+            'name' => "vector-lite clusters ({$dims} dims)",
             'seconds' => $seconds,
-            'extra' => ['clusters' => $clusters, 'clusters_size' => config('vector-lite.clusters_size'), 'clustering_dimensions' => config('vector-lite.clustering_dimensions')],
+            'extra' => ['clusters' => $clusters, 'clusters_size' => config('vector-lite.clusters_size'), 'clustering_dimensions' => $dims],
         ]];
     }
 
@@ -141,33 +150,29 @@ class VectorLiteStore extends VectorStore
     {
         // Read every row once (the same for every variant), so the first
         // measured operation is not a cold read.
-        DB::select('select sum(length(vector)) + sum(length(vector_small)) + sum(length(body)) from documents');
+        $small = config('vector-lite.use_clustering_dimensions') ? ' + sum(length(vector_small))' : '';
+        DB::select("select sum(length(vector)){$small} + sum(length(body)) from documents");
         DB::select('select count(*) from document_clusters');
-
-        // Clustered variants: the package's migration leaves document_cluster_id
-        // unindexed on SQLite; cluster_index=1 measures the same search with it.
-        if ((int) $this->param('clusters', 0) > 0) {
-            DB::statement((int) $this->param('cluster_index', 0) === 1
-                ? 'CREATE INDEX IF NOT EXISTS documents_document_cluster_id_index ON documents (document_cluster_id)'
-                : 'DROP INDEX IF EXISTS documents_document_cluster_id_index');
-        }
     }
 
     /**
-     * A query limited to the documents of the `clusters` closest clusters.
-     *
-     * vector-lite 0.5.1's own filterByClosestClusters() filters on the wrong
-     * column ("document_cluster_cluster_id": it asks the cluster model for the
-     * foreign key), which SQLite reads as a string literal, so it matches
-     * nothing. Until that is fixed this does the same thing with vector-lite's
-     * public API: find the best clusters, then whereIn on the foreign key.
+     * "clusters": 0 searches every row, "sqrt" calls filterByClosestClusters()
+     * without a number (vector-lite 1.0 then searches the square root of the
+     * number of clusters), a number searches that many clusters.
      */
-    private function query(array $vector)
+    private function clustered(): bool
+    {
+        $clusters = $this->param('clusters', 0);
+
+        return $clusters === 'sqrt' || (int) $clusters > 0;
+    }
+
+    private function query()
     {
         $query = Document::query();
-        if (($clusters = (int) $this->param('clusters', 0)) > 0) {
-            $ids = $query->getBestClustersByVector($vector, $clusters)->pluck('id')->all();
-            $query->whereIn((new Document)->getClusterForeignKey(), $ids ?: [0]);
+        if ($this->clustered()) {
+            $clusters = $this->param('clusters');
+            $query->filterByClosestClusters($clusters === 'sqrt' ? null : (int) $clusters);
         }
 
         return $query;
@@ -175,7 +180,7 @@ class VectorLiteStore extends VectorStore
 
     public function search(int $size, array $vector, int $k, ?int $label = null): array
     {
-        $query = $this->query($vector);
+        $query = $this->query();
         if ($label !== null) {
             $query->where('label', $label);
         }
@@ -190,12 +195,12 @@ class VectorLiteStore extends VectorStore
             return [];
         }
 
-        if ((int) $this->param('clusters', 0) > 0) {
+        if ($this->clustered()) {
             // bestByVector($document) leaves the document itself out.
-            return $this->hits($this->query(VectorLite::vectorToArray($document))->bestByVector($document, $k)->get());
+            return $this->hits($this->query()->bestByVector($document, $k)->get());
         }
 
-        // The model API an application would use.
+        // The model API an application would use (on SQLite: every row).
         return $this->hits($document->getBestVectorMatches($k));
     }
 
@@ -224,7 +229,7 @@ class VectorLiteStore extends VectorStore
         ]);
         $model->vector = $document['vector'];
 
-        if ((int) $this->param('clusters', 0) > 0) {
+        if ($this->clustered()) {
             $model->save(); // the created event assigns it to a cluster
         } else {
             Document::withoutEvents(fn () => $model->save());

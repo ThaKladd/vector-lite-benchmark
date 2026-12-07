@@ -12,6 +12,7 @@
     <a class="brand" href="{{ route('dashboard') }}">vector-lite <span>benchmark</span></a>
     <nav class="nav">
         <a href="{{ route('dashboard') }}" @class(['active' => request()->routeIs('dashboard')])>Results</a>
+        <a href="{{ route('compare') }}" @class(['active' => request()->routeIs('compare')])>vector-lite versions</a>
         <a href="{{ route('runs.create') }}" @class(['active' => request()->routeIs('runs.create')])>Run</a>
         <a href="{{ route('runs.index') }}" @class(['active' => request()->routeIs('runs.index', 'runs.show')])>History</a>
         <a href="{{ route('status') }}" @class(['active' => request()->routeIs('status')])>Setup</a>

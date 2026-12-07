@@ -25,6 +25,17 @@ class Registry
         return config("benchmark.backends.{$backend}") ?? throw new InvalidArgumentException("Unknown backend [{$backend}]. Known: ".implode(', ', self::backends()));
     }
 
+    /** The database layout a variant searches (vector-lite: how it is clustered), or null for the default one. */
+    public static function layout(string $backend, ?string $variant): ?string
+    {
+        return $variant ? config("benchmark.backends.{$backend}.variants.{$variant}.layout") : null;
+    }
+
+    public static function hasVariant(string $backend, string $variant): bool
+    {
+        return config("benchmark.backends.{$backend}.variants.{$variant}") !== null;
+    }
+
     public static function variant(string $backend, string $variant): array
     {
         return self::backend($backend)['variants'][$variant] ?? throw new InvalidArgumentException("Unknown variant [{$variant}] for {$backend}. Known: ".implode(', ', self::variants($backend)));
@@ -48,8 +59,12 @@ class Registry
     {
         $env = [];
         if ($backend === 'vectorlite') {
+            $layout = self::layout($backend, $variant);
             $env['DB_CONNECTION'] = 'vectorlite';
-            $env['VECTORLITE_DATABASE'] = Stores\VectorLiteStore::databasePath($size);
+            $env['VECTORLITE_DATABASE'] = Stores\VectorLiteStore::databasePath($size, $layout);
+            foreach ($layout ? config("benchmark.backends.{$backend}.layouts.{$layout}", []) : [] as $name => $value) {
+                $env[$name] = is_bool($value) ? ($value ? 'true' : 'false') : (string) $value;
+            }
         }
         foreach ($variant ? (self::variant($backend, $variant)['env'] ?? []) : [] as $name => $value) {
             $env[$name] = is_bool($value) ? ($value ? 'true' : 'false') : (string) $value;

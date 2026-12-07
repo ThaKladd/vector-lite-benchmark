@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Benchmark\CommandLine;
 use App\Benchmark\Probes;
 use App\Benchmark\Registry;
+use App\Benchmark\ResultsView;
 use App\Jobs\RunBenchCommand;
 use App\Models\BenchmarkResult;
 use App\Models\BenchmarkRun;
@@ -30,7 +31,38 @@ class BenchmarkTest extends TestCase
         $this->assertSame('vectorlite', $env['DB_CONNECTION']);
         $this->assertStringEndsWith('vectorlite/10000.sqlite', $env['VECTORLITE_DATABASE']);
         $this->assertSame('true', $env['VECTOR_LITE_FFI_ENABLED']);
+        $this->assertSame('false', $env['VECTOR_LITE_SQLITE_EXTENSION']);
         $this->assertSame([], Registry::environment('pgvector', 'hnsw', 10000));
+
+        // A layout variant searches its own database, clustered with its own settings.
+        $full = Registry::environment('vectorlite', 'cluster-ext-full', 10000);
+        $this->assertStringEndsWith('vectorlite/10000-full.sqlite', $full['VECTORLITE_DATABASE']);
+        $this->assertSame('false', $full['VECTOR_LITE_USE_CLUSTERING_DIMENSIONS']);
+    }
+
+    public function test_vector_lite_versions_are_compared_and_kept_apart(): void
+    {
+        $this->get('/compare')->assertOk()->assertSee('Nothing to compare yet');
+
+        $installed = ResultsView::installedVectorLite();
+        foreach (['v0.5.1' => 140.0, $installed => 9.0] as $version => $p50) {
+            $run = BenchmarkRun::query()->create(['command' => 'bench:run', 'status' => 'done', 'environment' => ['vector_lite' => $version]]);
+            BenchmarkResult::query()->create([
+                'benchmark_run_id' => $run->id, 'backend' => 'vectorlite', 'variant' => 'ffi', 'size' => 10000,
+                'operation' => 'search', 'k' => 10, 'samples' => 10, 'p50_ms' => $p50, 'mean_ms' => $p50, 'recall' => 1.0,
+                'params' => ['clusters' => 0],
+            ]);
+        }
+
+        $comparison = ResultsView::versionComparison();
+        $this->assertSame('v0.5.1', $comparison['before']);
+        $this->assertCount(1, $comparison['rows']);
+        $this->assertSame(140.0, $comparison['rows'][0]['before']['p50']);
+        $this->assertSame(9.0, $comparison['rows'][0]['after']['p50']);
+
+        // Results shows the installed version only.
+        $this->assertSame([9.0], ResultsView::latest()->pluck('p50_ms')->all());
+        $this->get('/compare')->assertOk()->assertSee('compare-data', false);
     }
 
     public function test_probe_documents_are_spread_over_the_corpus_and_stay_in_range(): void

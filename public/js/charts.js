@@ -225,6 +225,12 @@ export function scatter(container, points, opts = {}) {
   if (opts.xTitle) text(svg, width - right, height - 6, opts.xTitle + (opts.xLog ? ' (log scale)' : ''), 'axis-title', { 'text-anchor': 'end' });
   if (opts.yTitle) text(svg, left - 6, 11, opts.yTitle, 'axis-title', { 'text-anchor': 'start' });
 
+  // Optional 2px lines through a series' points (e.g. a parameter sweep), under the dots.
+  for (const line of opts.lines || []) {
+    const pts = line.points.filter((p) => p.x > 0 && p.y != null).map((p) => `${x(p.x)},${y(p.y)}`);
+    if (pts.length > 1) el('polyline', { points: pts.join(' '), class: `line s${line.slot}` }, svg);
+  }
+
   // Labels are selective: each one tries a few spots around its dot and is
   // dropped when none is free (the tooltip and the table view still carry it).
   const placed = [];
@@ -255,6 +261,58 @@ export function scatter(container, points, opts = {}) {
     const hit = el('circle', { cx: px, cy: py, r: 12, class: 'hit' }, g);
     bindTip(hit, p.tipTitle || p.label, p.slot, p.tip || []);
   }
+}
+
+// ---- before/after dumbbell ----------------------------------------------
+
+/**
+ * One row per item, two dots on a shared (log) axis: "before" a hollow
+ * neutral ring, "after" a filled dot in the item's series colour, joined by
+ * a line. A missing side is simply not drawn.
+ * items: [{ label, sub, before, after, slot, tip, tipTitle }]
+ * opts: { format, axisTitle, title }
+ */
+export function dumbbell(container, items, opts = {}) {
+  container.replaceChildren();
+  items = items.filter((d) => (d.before ?? 0) > 0 || (d.after ?? 0) > 0);
+  if (!items.length) {
+    const p = document.createElement('div'); p.className = 'empty'; p.textContent = opts.empty || 'No results for this selection yet.';
+    container.appendChild(p);
+    return;
+  }
+  const format = opts.format || fmt.ms;
+  const width = Math.max(container.clientWidth, 320);
+  const labelW = Math.min(250, Math.max(150, width * 0.3));
+  const rowH = 34, top = 6, axisH = 34, padR = 120;
+  const height = top + items.length * rowH + axisH;
+  const x0 = labelW + 8, x1 = width - padR;
+  const values = items.flatMap((d) => [d.before, d.after]).filter((v) => v > 0);
+  const x = logScale(Math.min(...values), Math.max(...values), x0, x1);
+  const svg = el('svg', { viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': opts.title || 'before and after chart' }, container);
+  const plotBottom = top + items.length * rowH;
+
+  for (const t of x.ticks) {
+    const px = x(t);
+    el('line', { x1: px, x2: px, y1: top, y2: plotBottom, class: 'gridline' }, svg);
+    text(svg, px, plotBottom + 16, format(t), 'tick', { 'text-anchor': 'middle' });
+  }
+  text(svg, x1, plotBottom + 31, (opts.axisTitle || '') + ' (log scale)', 'axis-title', { 'text-anchor': 'end' });
+
+  items.forEach((d, i) => {
+    const cy = top + i * rowH + rowH / 2;
+    const g = el('g', { class: 'row' }, svg);
+    text(g, 0, cy - 2, clip(d.label, labelW - 8, 6.4), 'rowlabel');
+    if (d.sub) text(g, 0, cy + 11, clip(d.sub, labelW - 8, 5.9), 'rowsub');
+    const bx = d.before > 0 ? x(d.before) : null;
+    const ax = d.after > 0 ? x(d.after) : null;
+    if (bx != null && ax != null) el('line', { x1: bx, x2: ax, y1: cy, y2: cy, class: 'connector' }, g);
+    if (bx != null) el('circle', { cx: bx, cy, r: 5, class: 'mark before' }, g);
+    if (ax != null) el('circle', { cx: ax, cy, r: 5, class: `mark ring s${d.slot}` }, g);
+    // Both values at the right end of the row, older first.
+    text(g, Math.max(ax ?? 0, bx ?? 0) + 10, cy + 4, (bx != null ? `${format(d.before)} → ` : '') + (ax != null ? format(d.after) : ''), 'value');
+    const hit = el('rect', { x: 0, y: cy - rowH / 2, width, height: rowH, class: 'hit' }, g);
+    bindTip(hit, d.tipTitle || d.label, d.slot, d.tip || []);
+  });
 }
 
 // Re-render on resize (charts size themselves to their container).

@@ -55,7 +55,7 @@ class BenchWorker extends Command
             }
 
             return $this->option('task') === 'load'
-                ? $this->load($store, $backend, $size)
+                ? $this->load($store, $backend, $size, Registry::layout($backend, $variant))
                 : $this->query($store, $backend, $variant, $size);
         } catch (Throwable $e) {
             $this->line('ERROR '.$backend.'/'.$variant.' @ '.number_format($size).': '.$e->getMessage());
@@ -67,7 +67,7 @@ class BenchWorker extends Command
         }
     }
 
-    private function load(VectorStore $store, string $backend, int $size): int
+    private function load(VectorStore $store, string $backend, int $size, ?string $layout = null): int
     {
         $existing = $store->count($size);
         if ($existing === $size && ! $this->option('fresh')) {
@@ -107,7 +107,7 @@ class BenchWorker extends Command
         $seconds = $insertNs / 1e9;
         $this->line(sprintf('  bulk insert: %.1fs, %.0f docs/s', $seconds, $size / max($seconds, 1e-9)));
         $this->record([
-            'backend' => $backend, 'variant' => 'bulk', 'size' => $size, 'operation' => 'load',
+            'backend' => $backend, 'variant' => 'bulk'.($layout ? "-{$layout}" : ''), 'size' => $size, 'operation' => 'load',
             'samples' => $size, 'total_seconds' => $seconds, 'ops_per_sec' => $size / max($seconds, 1e-9),
             'params' => ['batch' => $batch],
             'peak_memory_mb' => memory_get_peak_usage(true) / 1048576,
@@ -120,7 +120,7 @@ class BenchWorker extends Command
 
         foreach ($store->buildIndexes($size, fn ($line) => $this->line($line)) as $index) {
             $this->record([
-                'backend' => $backend, 'variant' => $index['variant'], 'size' => $size, 'operation' => 'index',
+                'backend' => $backend, 'variant' => $index['variant'].($layout ? "-{$layout}" : ''), 'size' => $size, 'operation' => 'index',
                 'samples' => 1, 'total_seconds' => $index['seconds'],
                 'peak_memory_mb' => memory_get_peak_usage(true) / 1048576,
                 'extra' => ['name' => $index['name']] + ($index['extra'] ?? []),

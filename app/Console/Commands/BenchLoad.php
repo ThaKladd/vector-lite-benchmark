@@ -18,6 +18,7 @@ class BenchLoad extends Command
         {--batch=1000 : Documents per insert batch}
         {--fresh : Reload even if already loaded}
         {--skip-index : Only bulk insert, no index/cluster build}
+        {--variant= : Load the database this variant searches (vector-lite layouts, e.g. cluster-ext-full)}
         {--param=* : Build parameters, e.g. index_options=... (libsql)}
         {--label= : A note for this run}
         {--run= : Attach to a queued run}';
@@ -37,7 +38,7 @@ class BenchLoad extends Command
                     if ($this->cancelled()) {
                         return self::FAILURE;
                     }
-                    $code = WorkerLauncher::run($backend, null, $size, [
+                    $code = WorkerLauncher::run($backend, $this->option('variant') ?: null, $size, [
                         'task' => 'load',
                         'batch' => (int) $this->option('batch'),
                         'fresh' => (bool) $this->option('fresh'),
