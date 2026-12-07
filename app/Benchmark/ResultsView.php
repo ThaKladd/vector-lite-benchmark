@@ -124,7 +124,9 @@ class ResultsView
             $params = self::nonDefaultParams($r);
             $paramText = collect($params)->map(fn ($v, $k) => "{$k}={$v}")->implode(', ');
             $variantLabel = in_array($r->operation, ['load', 'index'], true)
-                ? ($r->operation === 'load' ? 'bulk insert' : ($r->extra['name'] ?? $r->variantLabel()))
+                ? ($r->operation === 'load'
+                    ? 'bulk insert'.(str_starts_with((string) $r->variant, 'bulk-') ? ' ('.substr($r->variant, 5).' layout)' : '')
+                    : ($r->extra['name'] ?? $r->variantLabel()))
                 : $r->variantLabel();
 
             return [

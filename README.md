@@ -4,13 +4,110 @@ How fast is [vector-lite](https://github.com/ThaKladd/vector-lite), vector searc
 
 ## In short
 
-On this machine, with 768-dimension embeddings and k = 10 (median latencies; full tables below), vector-lite 1.0:
+One machine, 768-dimension embeddings, k = 10, one query at a time, median (p50) latency. vector-lite 1.0 against pgvector 0.8, Milvus 3.0, Turso/libSQL and Pinecone serverless.
 
-- **Clustered search is now a real approximate index.** At 100k, with the defaults (k-means clusters, searching the square root of the cluster count), a search takes **8.5 ms at recall 0.84**. Cluster on the full vectors instead of the 64-dim reduced ones (`use_clustering_dimensions = false`) and it is **8.1 ms at recall 0.95**, next to pgvector IVFFlat (9.2 ms, 0.97) and libSQL DiskANN (7.0 ms, 1.00). pgvector HNSW (2.1 ms) and Milvus HNSW (4.0 ms) are still faster.
-- **Brute force in C inside SQLite is the fastest exact search here:** 69 ms at 100k against pgvector's 160 ms and libSQL's 147 ms exact scans; 8.3 ms at 10k and under 1 ms at 1k. Recall 1.00, no server, in your existing SQLite file.
-- **Lookups and inserts are where an in-process SQLite file wins:** 0.07 ms for a lookup and 0.1-0.6 ms for an insert at 100k, clustered or not. The local servers take 0.6-2.5 ms per lookup and 1.7-19 ms per insert, and Pinecone 110-240 ms over the internet.
-- **Plain PHP is still slow** (880 ms at 100k), but 1.0 needs neither FFI nor php.ini settings for C: the SQLite extension loads wherever PDO can load one (PHP 8.4+, Laravel 11+).
-- **Pinecone's latency is the network**, here Europe to aws us-east-1: ~110 ms per query at every size, and its recall is 0.99.
+- **The graph indexes are the fastest searches.** At 100k documents pgvector HNSW answers in **2.1 ms** and Milvus HNSW in **4.0 ms**, both at recall 0.97. Nothing else gets under 6 ms.
+- **The next group is close together, 6-10 ms:** Milvus IVF_FLAT (6.2 ms, 0.97), libSQL DiskANN (7.0 ms, 1.00), vector-lite clustered on full vectors (8.1 ms, 0.95), vector-lite clustered with its defaults (8.5 ms, 0.84) and pgvector IVFFlat (9.2 ms, 0.97). vector-lite's default settings give the lowest recall of the group.
+- **Exact (brute-force) search** takes 36 ms in Milvus, 69 ms in vector-lite, 147 ms in libSQL and 160 ms in pgvector at 100k. At 10k documents the exact searches take 7.6-38 ms (vector-lite's plain-PHP mode: 87 ms).
+- **Lookups and inserts are fastest in vector-lite** (0.07 ms and 0.1-0.9 ms at 100k), largely because it runs inside the PHP process while every other backend is a network call, even locally.
+- **Pinecone** is ~110 ms per search at every size: the round trip from Europe to aws us-east-1, not the search.
+- **Building:** vector-lite clusters 100k vectors in 4-6 s and Milvus builds HNSW in 7 s; pgvector HNSW takes 26 s and libSQL DiskANN 10 minutes.
+
+What this does *not* measure: concurrent clients, server memory, and corpora above 100k (see [What this benchmark does not show](#what-this-benchmark-does-not-show)).
+
+## The results in pictures
+
+All at 100,000 documents unless the chart says otherwise; screenshots of the site's Results page. Every backend and variant that was run is shown, the slow ones included. Colour is the backend; vector-lite has more bars because it has more variants (PHP, FFI, C in SQLite, clustered or not).
+
+**Fastest search per backend that finds at least 9 of the 10 true neighbours (recall ≥ 0.9):**
+
+![Fastest search per backend at recall ≥ 0.9, 100k documents](docs/images/fastest-100k.png)
+
+**Search latency, every variant:**
+
+![Search latency at 100k documents](docs/images/search-100k.png)
+
+**Recall against latency** (including parameter sweeps: `ef_search`, `probes`, clusters searched). Up and to the left is better:
+
+![Recall against latency at 100k documents](docs/images/recall-100k.png)
+
+**How search latency grows from 1k to 10k to 100k documents** (cell shade is latency, darker is slower, not the backend):
+
+![Search latency per corpus size](docs/images/scaling-search.png)
+
+**Filtered search** (top 10 within the query's category):
+
+![Filtered search latency at 100k](docs/images/filtered-100k.png)
+
+**Lookup by id** and **insert of one document into the live index:**
+
+![Lookup latency at 100k](docs/images/lookup-100k.png)
+
+![Insert latency at 100k](docs/images/insert-100k.png)
+
+**Loading 100k documents and building the indexes:**
+
+![Load and index build times at 100k](docs/images/load-100k.png)
+
+## What the results mean
+
+### How to read the numbers
+
+Each number is the median of up to 100 operations, measured from PHP end to end: building the query, the round trip where there is one, and reading the 10 hits with their text. Every store first reads its table and index into memory and runs 10 unmeasured operations, so these are warm-cache numbers. Queries run one at a time from one process. **Recall@10** is the share of the true 10 nearest neighbours (from an exact scan) that a search returns: 1.00 means all ten, 0.84 means 8.4 of 10 on average. A fast search with low recall is wrong more often, so latency only compares at similar recall.
+
+### Search at 100k: approximate indexes against brute force
+
+An exact search compares the query with every document; an approximate (ANN) index compares it with a small part of them and accepts that it sometimes misses a neighbour.
+
+- **Graph indexes (HNSW)** are clearly fastest: pgvector 2.1 ms and Milvus 4.0 ms at recall 0.97. A graph search walks from neighbour to neighbour and compares only a small fraction of the vectors, where a cluster search reads whole clusters.
+- **Cluster/partition indexes** come next: Milvus IVF_FLAT 6.2 ms, pgvector IVFFlat 9.2 ms (both 0.97 with 10 of 100 lists), vector-lite clustered 8-10 ms. libSQL's DiskANN (a graph index stored on disk) sits here too at 7.0 ms, with the best recall of all (1.00).
+- **vector-lite's clustered search depends on its settings.** With 1.0's defaults (clusters compared on 64-dim random projections, √n clusters searched) recall is 0.84 at 8.5 ms. Comparing on the full 768-dim vectors (`use_clustering_dimensions = false`) gives 0.95 at 8.1 ms, about what pgvector IVFFlat delivers. To reach 0.97 with the default projection it has to search 100 of 343 clusters (39 ms).
+- **Brute force:** Milvus FLAT 36 ms, vector-lite with C inside SQLite 69 ms, vector-lite with FFI 115 ms, libSQL 147 ms, pgvector 160 ms. Milvus' engine is built for this scan (SIMD, and it can use several threads), while the SQL scans run as one query on one core; that is the likely reason, not something measured here. All return recall 1.00.
+- **Plain PHP** (no C) takes 0.9 s at 100k: usable for a few thousand rows, not for this.
+
+### The recall/latency trade-off
+
+Every index has a knob that buys recall with time: `ef_search` for HNSW, `probes`/`nprobe` for IVF, and for vector-lite the number of clusters searched. In the recall chart each sweep is a curve. pgvector HNSW goes from 0.86 (ef_search=10, 1.5 ms) to 0.99 (ef_search=100, 3.1 ms) and 0.995 (ef_search=200, 4.9 ms); pgvector IVFFlat needs 30 probes and 22 ms for 0.997. vector-lite's clusters go from 0.36 (1 cluster, 0.9 ms) to 0.97 (100 clusters, 39 ms) with the default 64-dim routing; with full-vector routing the same range is 0.59 to 1.00 and 0.97 costs about 11 ms (30 clusters). The 64-dim projection is cheaper to store and compare, but on these embeddings it routes a query to the wrong clusters more often.
+
+### How it scales with corpus size
+
+- **At 1,000 documents everything is fast**, 1-4 ms (plain PHP 9 ms), except Pinecone's network round trip. An index brings nothing at this size.
+- **At 10,000 documents** the exact searches spread out: vector-lite (C in SQLite) 8.3 ms, Milvus FLAT 7.6 ms, libSQL 16.8 ms, pgvector 37.6 ms. Indexes are 1.8-8.7 ms. For a corpus of this size, exact search in vector-lite or Milvus is fast enough for interactive use and never misses a neighbour.
+- **At 100,000 documents** exact search grows ~10× (it is linear in the number of rows), while the indexes grow far less: pgvector HNSW only goes from 1.8 to 2.1 ms. This is where an index stops being optional.
+
+Extrapolating linearly (not measured), vector-lite's brute force would be around 0.7 s at a million rows, and its clustered search would need to read ~3× more rows per query.
+
+### Filtered search
+
+Filtering on the category leaves about a quarter of the rows. A plain index on the category helps the exact scans a lot: vector-lite brute force drops from 69 to 20.5 ms, libSQL from 147 to 42 ms. pgvector HNSW stays at 2.1 ms with `iterative_scan`, and Milvus filters inside the index (4.4-4.7 ms). libSQL DiskANN cannot filter, so the benchmark over-fetches ×10 and filters afterwards (8.6 ms, recall 0.99). vector-lite's clustered search filters the rows of the chosen clusters, so its recall stays where it is without the filter (0.83 default, 0.95 full vectors).
+
+### Similar documents (search by id)
+
+Fetching a document's vector and searching with it costs about one search: pgvector HNSW 1.9 ms, Milvus HNSW 4.7 ms (two requests), vector-lite clustered 8.7-8.8 ms, libSQL DiskANN 44 ms, Pinecone 430 ms (query-by-id is slow there).
+
+### Lookups and inserts
+
+vector-lite reads a document by id in 0.07 ms and inserts one in 0.1-0.9 ms; pgvector takes 0.6-0.8 ms and 1.7-3.3 ms, libSQL 1.0 ms and 3.9 ms (18.8 ms into DiskANN), Milvus 1.3-2.5 ms and 1.7-1.9 ms, Pinecone 169 ms and 240 ms. **Most of this gap is architecture, not speed of the store:** vector-lite is a library inside the PHP process with SQLite as a file, while the others are servers reached over TCP or HTTP, so every operation pays a round trip and serialization. Two more things to know: an insert into Milvus or Pinecone is acknowledged before it is indexed (it is searchable, but the index work happens later), and an insert into vector-lite's clusters only assigns the row to the nearest centroid. The centroids do not move until the next `vector-lite:recluster`, so a table that changes a lot needs reclustering now and then; pgvector's HNSW adds every new row to its graph on insert.
+
+### Loading and index builds
+
+Bulk inserts here go through PHP and each backend's client, so they say as much about the client path as about the database: vector-lite 9.4 s (10.7k docs/s, writing a local file), libSQL 31 s, pgvector 36 s, Milvus 48 s, Pinecone 12.9 min (129 docs/s over the internet, free tier). Index builds: pgvector IVFFlat 3.2 s and HNSW 26 s, Milvus 3.6-7.2 s including loading into memory, vector-lite k-means clustering 3.8-5.7 s, and libSQL DiskANN 10.2 minutes even with compressed neighbours.
+
+### Which one, when
+
+- **pgvector** gives the fastest searches here (HNSW), filtering, and a real database around them. The obvious choice if you already run Postgres.
+- **Milvus** is close behind on search and the fastest brute force, but it is a separate service (~1 GB of RAM idle) with its own API and data model.
+- **Turso / libSQL** has the best recall of the indexes and stays SQLite-compatible, but building DiskANN is slow and inserts into it cost ~19 ms.
+- **Pinecone** needs no infrastructure; its latency is your distance to its region, and uploading here ran at 129 documents per second.
+- **vector-lite** needs no service at all: the vectors sit in the SQLite file you already have, behind Eloquent. Exact search is the right tool up to roughly 10-20k rows (under 10 ms at 10k, recall 1.00). At 100k its clustered search is in the IVF range (8-10 ms), with lower recall than the others unless clustering uses the full vectors. It is not a graph index, so it does not match HNSW's 2-4 ms.
+
+### What this benchmark does not show
+
+- **Concurrency.** Queries run one at a time. Postgres and Milvus serve many clients in parallel on several cores; SQLite allows one writer at a time, and PHP-FPM workers each do their own search. Throughput under load could rank the backends differently.
+- **Memory and disk.** Peak memory of the PHP process is recorded (vector-lite workers stay under 80 MB), but the servers' memory is not.
+- **Larger corpora, other data.** 100k news snippets with one embedding model. Recall in particular depends on the data.
+- **Changing data.** Every index is measured right after it was built; quality after many inserts and deletes is not measured.
+- **Production setups.** Everything except Pinecone ran on one laptop (WSL2, Docker). Absolute numbers will differ; the comparison is the point.
 
 ## vector-lite 0.5.1 → 1.0
 
@@ -21,6 +118,10 @@ The benchmark found [eleven problems](docs/vector-lite-fixes.md) in vector-lite 
 - **`filterByClosestClusters()` works** (it returned nothing), and inserts into a clustered table no longer spike (p99 44.6 → 1.9 ms).
 - **Brute force: 172 ms → 69 ms** (FFI → C inside SQLite); FFI itself 172 → 115 ms; plain PHP 1.38 s → 0.88 s.
 - **The warm COSIM_CACHE run that ran out of memory at 4 GB now peaks at 79 MB.**
+
+![vector-lite 0.5.1 against 1.0: search latency at 100k](docs/images/vector-lite-versions-100k.png)
+
+![vector-lite clustered search: recall against latency, 0.5.1 and 1.0](docs/images/vector-lite-clusters-100k.png)
 
 The site's **vector-lite versions** page (`/compare`) has every size and operation as charts. Generated tables:
 
