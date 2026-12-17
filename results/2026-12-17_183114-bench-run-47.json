@@ -1,0 +1,1613 @@
+{
+    "run": {
+        "id": 47,
+        "command": "php artisan bench:run --backend=vectorlite --variant=php,php-cache,php-cache-warm --time-limit=15 '--label=v1.1.0 PHP scans, 15 seconds per operation'",
+        "label": "v1.1.0 PHP scans, 15 seconds per operation",
+        "status": "done",
+        "started_at": "2026-12-17T18:31:14+00:00",
+        "finished_at": "2026-12-17T18:35:50+00:00"
+    },
+    "environment": {
+        "php": "8.5.7",
+        "laravel": "13.45.0",
+        "vector_lite": "v1.1.0",
+        "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cpu_cores": 24,
+        "memory": "30.9 GB",
+        "ffi_extension": true,
+        "embedding_model": "text-embedding-nomic-embed-text-v1.5",
+        "dimensions": 768,
+        "dataset": "AG News",
+        "git": null
+    },
+    "results": [
+        {
+            "backend": "vectorlite",
+            "variant": "php",
+            "size": 1000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "clusters": 0
+            },
+            "samples": 100,
+            "mean_ms": 9.425,
+            "p50_ms": 9.256,
+            "p95_ms": 9.921,
+            "p99_ms": 12.295,
+            "min_ms": 9.113,
+            "max_ms": 14.542,
+            "ops_per_sec": 106.106,
+            "recall": 1,
+            "total_seconds": 0.944,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": false,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php",
+            "size": 1000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "clusters": 0
+            },
+            "samples": 100,
+            "mean_ms": 2.917,
+            "p50_ms": 2.176,
+            "p95_ms": 4.755,
+            "p99_ms": 4.824,
+            "min_ms": 1.472,
+            "max_ms": 5.203,
+            "ops_per_sec": 342.831,
+            "recall": 1,
+            "total_seconds": 0.293,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": false,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php",
+            "size": 1000,
+            "operation": "similar",
+            "k": 10,
+            "params": {
+                "clusters": 0
+            },
+            "samples": 100,
+            "mean_ms": 11.003,
+            "p50_ms": 10.287,
+            "p95_ms": 15.39,
+            "p99_ms": 16.998,
+            "min_ms": 8.943,
+            "max_ms": 18.463,
+            "ops_per_sec": 90.886,
+            "recall": 1,
+            "total_seconds": 1.102,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": false,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php",
+            "size": 1000,
+            "operation": "lookup",
+            "k": null,
+            "params": {
+                "clusters": 0
+            },
+            "samples": 100,
+            "mean_ms": 0.072,
+            "p50_ms": 0.066,
+            "p95_ms": 0.122,
+            "p99_ms": 0.146,
+            "min_ms": 0.063,
+            "max_ms": 0.16,
+            "ops_per_sec": 13823.624,
+            "recall": null,
+            "total_seconds": 0.007,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": false,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php",
+            "size": 1000,
+            "operation": "insert",
+            "k": null,
+            "params": {
+                "clusters": 0
+            },
+            "samples": 50,
+            "mean_ms": 0.489,
+            "p50_ms": 0.468,
+            "p95_ms": 0.586,
+            "p99_ms": 0.675,
+            "min_ms": 0.424,
+            "max_ms": 0.743,
+            "ops_per_sec": 2044.571,
+            "recall": null,
+            "total_seconds": 0.025,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": false,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php",
+            "size": 10000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "clusters": 0
+            },
+            "samples": 100,
+            "mean_ms": 85.007,
+            "p50_ms": 83.734,
+            "p95_ms": 91.195,
+            "p99_ms": 104.495,
+            "min_ms": 81.837,
+            "max_ms": 119.588,
+            "ops_per_sec": 11.764,
+            "recall": 0.999,
+            "total_seconds": 8.501,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": false,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php",
+            "size": 10000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "clusters": 0
+            },
+            "samples": 100,
+            "mean_ms": 22.827,
+            "p50_ms": 22.851,
+            "p95_ms": 26.279,
+            "p99_ms": 28.372,
+            "min_ms": 20.12,
+            "max_ms": 28.522,
+            "ops_per_sec": 43.808,
+            "recall": 0.999,
+            "total_seconds": 2.284,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": false,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php",
+            "size": 10000,
+            "operation": "similar",
+            "k": 10,
+            "params": {
+                "clusters": 0
+            },
+            "samples": 100,
+            "mean_ms": 86.29,
+            "p50_ms": 84.943,
+            "p95_ms": 93.528,
+            "p99_ms": 102.849,
+            "min_ms": 82.828,
+            "max_ms": 120.639,
+            "ops_per_sec": 11.589,
+            "recall": 1,
+            "total_seconds": 8.631,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": false,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php",
+            "size": 10000,
+            "operation": "lookup",
+            "k": null,
+            "params": {
+                "clusters": 0
+            },
+            "samples": 100,
+            "mean_ms": 0.073,
+            "p50_ms": 0.064,
+            "p95_ms": 0.127,
+            "p99_ms": 0.158,
+            "min_ms": 0.062,
+            "max_ms": 0.163,
+            "ops_per_sec": 13663.636,
+            "recall": null,
+            "total_seconds": 0.007,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": false,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php",
+            "size": 10000,
+            "operation": "insert",
+            "k": null,
+            "params": {
+                "clusters": 0
+            },
+            "samples": 50,
+            "mean_ms": 0.489,
+            "p50_ms": 0.473,
+            "p95_ms": 0.578,
+            "p99_ms": 0.661,
+            "min_ms": 0.417,
+            "max_ms": 0.67,
+            "ops_per_sec": 2046.145,
+            "recall": null,
+            "total_seconds": 0.024,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": false,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php",
+            "size": 100000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "clusters": 0
+            },
+            "samples": 18,
+            "mean_ms": 841.805,
+            "p50_ms": 834.307,
+            "p95_ms": 903.726,
+            "p99_ms": 920.869,
+            "min_ms": 824.371,
+            "max_ms": 925.155,
+            "ops_per_sec": 1.188,
+            "recall": 1,
+            "total_seconds": 15.152,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": false,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 18
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php",
+            "size": 100000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "clusters": 0
+            },
+            "samples": 70,
+            "mean_ms": 216.586,
+            "p50_ms": 214.009,
+            "p95_ms": 234.191,
+            "p99_ms": 262.461,
+            "min_ms": 209.308,
+            "max_ms": 269.33,
+            "ops_per_sec": 4.617,
+            "recall": 1,
+            "total_seconds": 15.162,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": false,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 70
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php",
+            "size": 100000,
+            "operation": "similar",
+            "k": 10,
+            "params": {
+                "clusters": 0
+            },
+            "samples": 19,
+            "mean_ms": 831.752,
+            "p50_ms": 824.575,
+            "p95_ms": 845.636,
+            "p99_ms": 917.991,
+            "min_ms": 821.079,
+            "max_ms": 936.08,
+            "ops_per_sec": 1.202,
+            "recall": 1,
+            "total_seconds": 15.804,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": false,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 19
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php",
+            "size": 100000,
+            "operation": "lookup",
+            "k": null,
+            "params": {
+                "clusters": 0
+            },
+            "samples": 100,
+            "mean_ms": 0.071,
+            "p50_ms": 0.065,
+            "p95_ms": 0.106,
+            "p99_ms": 0.178,
+            "min_ms": 0.062,
+            "max_ms": 0.249,
+            "ops_per_sec": 14014.24,
+            "recall": null,
+            "total_seconds": 0.007,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": false,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php",
+            "size": 100000,
+            "operation": "insert",
+            "k": null,
+            "params": {
+                "clusters": 0
+            },
+            "samples": 50,
+            "mean_ms": 0.473,
+            "p50_ms": 0.449,
+            "p95_ms": 0.572,
+            "p99_ms": 0.626,
+            "min_ms": 0.416,
+            "max_ms": 0.656,
+            "ops_per_sec": 2114.35,
+            "recall": null,
+            "total_seconds": 0.024,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": false,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache",
+            "size": 1000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 1
+            },
+            "samples": 100,
+            "mean_ms": 9.107,
+            "p50_ms": 9.087,
+            "p95_ms": 9.316,
+            "p99_ms": 9.51,
+            "min_ms": 8.888,
+            "max_ms": 9.519,
+            "ops_per_sec": 109.809,
+            "recall": 1,
+            "total_seconds": 0.913,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache",
+            "size": 1000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 1
+            },
+            "samples": 100,
+            "mean_ms": 2.86,
+            "p50_ms": 2.206,
+            "p95_ms": 4.537,
+            "p99_ms": 4.7,
+            "min_ms": 1.429,
+            "max_ms": 5.426,
+            "ops_per_sec": 349.685,
+            "recall": 1,
+            "total_seconds": 0.287,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache",
+            "size": 1000,
+            "operation": "similar",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 1
+            },
+            "samples": 100,
+            "mean_ms": 10.337,
+            "p50_ms": 9.623,
+            "p95_ms": 13.742,
+            "p99_ms": 15.59,
+            "min_ms": 8.859,
+            "max_ms": 16.036,
+            "ops_per_sec": 96.741,
+            "recall": 1,
+            "total_seconds": 1.036,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache",
+            "size": 1000,
+            "operation": "lookup",
+            "k": null,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 1
+            },
+            "samples": 100,
+            "mean_ms": 0.071,
+            "p50_ms": 0.063,
+            "p95_ms": 0.127,
+            "p99_ms": 0.149,
+            "min_ms": 0.061,
+            "max_ms": 0.157,
+            "ops_per_sec": 14123.504,
+            "recall": null,
+            "total_seconds": 0.007,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache",
+            "size": 1000,
+            "operation": "insert",
+            "k": null,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 1
+            },
+            "samples": 50,
+            "mean_ms": 0.477,
+            "p50_ms": 0.437,
+            "p95_ms": 0.55,
+            "p99_ms": 0.937,
+            "min_ms": 0.409,
+            "max_ms": 1.168,
+            "ops_per_sec": 2097.125,
+            "recall": null,
+            "total_seconds": 0.024,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache",
+            "size": 10000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 1
+            },
+            "samples": 100,
+            "mean_ms": 92.099,
+            "p50_ms": 90.734,
+            "p95_ms": 105.335,
+            "p99_ms": 120.778,
+            "min_ms": 88.132,
+            "max_ms": 135.716,
+            "ops_per_sec": 10.858,
+            "recall": 0.999,
+            "total_seconds": 9.22,
+            "peak_memory_mb": 36,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache",
+            "size": 10000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 1
+            },
+            "samples": 100,
+            "mean_ms": 23.796,
+            "p50_ms": 23.972,
+            "p95_ms": 25.412,
+            "p99_ms": 26.825,
+            "min_ms": 21.392,
+            "max_ms": 31.688,
+            "ops_per_sec": 42.023,
+            "recall": 0.999,
+            "total_seconds": 2.383,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache",
+            "size": 10000,
+            "operation": "similar",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 1
+            },
+            "samples": 100,
+            "mean_ms": 89.488,
+            "p50_ms": 88.236,
+            "p95_ms": 96.475,
+            "p99_ms": 111.641,
+            "min_ms": 86.708,
+            "max_ms": 128.544,
+            "ops_per_sec": 11.175,
+            "recall": 1,
+            "total_seconds": 8.96,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache",
+            "size": 10000,
+            "operation": "lookup",
+            "k": null,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 1
+            },
+            "samples": 100,
+            "mean_ms": 0.069,
+            "p50_ms": 0.063,
+            "p95_ms": 0.085,
+            "p99_ms": 0.15,
+            "min_ms": 0.062,
+            "max_ms": 0.249,
+            "ops_per_sec": 14458.029,
+            "recall": null,
+            "total_seconds": 0.007,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache",
+            "size": 10000,
+            "operation": "insert",
+            "k": null,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 1
+            },
+            "samples": 50,
+            "mean_ms": 0.477,
+            "p50_ms": 0.468,
+            "p95_ms": 0.57,
+            "p99_ms": 0.657,
+            "min_ms": 0.409,
+            "max_ms": 0.68,
+            "ops_per_sec": 2096.17,
+            "recall": null,
+            "total_seconds": 0.024,
+            "peak_memory_mb": 38,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache",
+            "size": 100000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 1
+            },
+            "samples": 17,
+            "mean_ms": 891.285,
+            "p50_ms": 881.419,
+            "p95_ms": 965.603,
+            "p99_ms": 988.459,
+            "min_ms": 861.041,
+            "max_ms": 994.173,
+            "ops_per_sec": 1.122,
+            "recall": 1,
+            "total_seconds": 15.169,
+            "peak_memory_mb": 61.5,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 17
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache",
+            "size": 100000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 1
+            },
+            "samples": 67,
+            "mean_ms": 224.751,
+            "p50_ms": 222.672,
+            "p95_ms": 237.838,
+            "p99_ms": 252.015,
+            "min_ms": 217.521,
+            "max_ms": 271.623,
+            "ops_per_sec": 4.449,
+            "recall": 1,
+            "total_seconds": 15.089,
+            "peak_memory_mb": 54,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 67
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache",
+            "size": 100000,
+            "operation": "similar",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 1
+            },
+            "samples": 17,
+            "mean_ms": 889.03,
+            "p50_ms": 884.894,
+            "p95_ms": 916.212,
+            "p99_ms": 950.621,
+            "min_ms": 870.947,
+            "max_ms": 959.223,
+            "ops_per_sec": 1.125,
+            "recall": 1,
+            "total_seconds": 15.132,
+            "peak_memory_mb": 61.5,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 17
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache",
+            "size": 100000,
+            "operation": "lookup",
+            "k": null,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 1
+            },
+            "samples": 100,
+            "mean_ms": 0.08,
+            "p50_ms": 0.066,
+            "p95_ms": 0.15,
+            "p99_ms": 0.219,
+            "min_ms": 0.063,
+            "max_ms": 0.219,
+            "ops_per_sec": 12429.29,
+            "recall": null,
+            "total_seconds": 0.008,
+            "peak_memory_mb": 54,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache",
+            "size": 100000,
+            "operation": "insert",
+            "k": null,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 1
+            },
+            "samples": 50,
+            "mean_ms": 0.795,
+            "p50_ms": 0.76,
+            "p95_ms": 1.414,
+            "p99_ms": 1.577,
+            "min_ms": 0.461,
+            "max_ms": 1.605,
+            "ops_per_sec": 1257.37,
+            "recall": null,
+            "total_seconds": 0.04,
+            "peak_memory_mb": 54,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache-warm",
+            "size": 1000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 0
+            },
+            "samples": 100,
+            "mean_ms": 7.507,
+            "p50_ms": 7.445,
+            "p95_ms": 7.878,
+            "p99_ms": 8.277,
+            "min_ms": 7.141,
+            "max_ms": 8.986,
+            "ops_per_sec": 133.207,
+            "recall": 1,
+            "total_seconds": 0.752,
+            "peak_memory_mb": 48,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache-warm",
+            "size": 1000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 0
+            },
+            "samples": 100,
+            "mean_ms": 0.604,
+            "p50_ms": 0.539,
+            "p95_ms": 0.925,
+            "p99_ms": 1.169,
+            "min_ms": 0.322,
+            "max_ms": 1.299,
+            "ops_per_sec": 1656.729,
+            "recall": 1,
+            "total_seconds": 0.061,
+            "peak_memory_mb": 62,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache-warm",
+            "size": 1000,
+            "operation": "similar",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 0
+            },
+            "samples": 100,
+            "mean_ms": 7.769,
+            "p50_ms": 7.675,
+            "p95_ms": 8.504,
+            "p99_ms": 8.94,
+            "min_ms": 7.024,
+            "max_ms": 9.573,
+            "ops_per_sec": 128.715,
+            "recall": 1,
+            "total_seconds": 0.778,
+            "peak_memory_mb": 60,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache-warm",
+            "size": 1000,
+            "operation": "lookup",
+            "k": null,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 0
+            },
+            "samples": 100,
+            "mean_ms": 0.071,
+            "p50_ms": 0.064,
+            "p95_ms": 0.121,
+            "p99_ms": 0.159,
+            "min_ms": 0.061,
+            "max_ms": 0.177,
+            "ops_per_sec": 13990.135,
+            "recall": null,
+            "total_seconds": 0.007,
+            "peak_memory_mb": 60,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache-warm",
+            "size": 1000,
+            "operation": "insert",
+            "k": null,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 0
+            },
+            "samples": 50,
+            "mean_ms": 0.463,
+            "p50_ms": 0.443,
+            "p95_ms": 0.549,
+            "p99_ms": 0.568,
+            "min_ms": 0.412,
+            "max_ms": 0.579,
+            "ops_per_sec": 2160.048,
+            "recall": null,
+            "total_seconds": 0.023,
+            "peak_memory_mb": 60,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache-warm",
+            "size": 10000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 0
+            },
+            "samples": 100,
+            "mean_ms": 90.329,
+            "p50_ms": 87.583,
+            "p95_ms": 105.342,
+            "p99_ms": 124.386,
+            "min_ms": 83.943,
+            "max_ms": 124.72,
+            "ops_per_sec": 11.071,
+            "recall": 0.999,
+            "total_seconds": 9.034,
+            "peak_memory_mb": 50,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache-warm",
+            "size": 10000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 0
+            },
+            "samples": 100,
+            "mean_ms": 23.713,
+            "p50_ms": 23.527,
+            "p95_ms": 25.944,
+            "p99_ms": 27.765,
+            "min_ms": 21.004,
+            "max_ms": 28.377,
+            "ops_per_sec": 42.17,
+            "recall": 0.999,
+            "total_seconds": 2.373,
+            "peak_memory_mb": 52,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache-warm",
+            "size": 10000,
+            "operation": "similar",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 0
+            },
+            "samples": 100,
+            "mean_ms": 95.643,
+            "p50_ms": 91.427,
+            "p95_ms": 118.665,
+            "p99_ms": 167.042,
+            "min_ms": 84.982,
+            "max_ms": 168.323,
+            "ops_per_sec": 10.456,
+            "recall": 1,
+            "total_seconds": 9.566,
+            "peak_memory_mb": 52,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 100
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache-warm",
+            "size": 10000,
+            "operation": "lookup",
+            "k": null,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 0
+            },
+            "samples": 100,
+            "mean_ms": 0.074,
+            "p50_ms": 0.064,
+            "p95_ms": 0.135,
+            "p99_ms": 0.146,
+            "min_ms": 0.062,
+            "max_ms": 0.153,
+            "ops_per_sec": 13453.048,
+            "recall": null,
+            "total_seconds": 0.007,
+            "peak_memory_mb": 52,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache-warm",
+            "size": 10000,
+            "operation": "insert",
+            "k": null,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 0
+            },
+            "samples": 50,
+            "mean_ms": 0.468,
+            "p50_ms": 0.448,
+            "p95_ms": 0.531,
+            "p99_ms": 0.565,
+            "min_ms": 0.417,
+            "max_ms": 0.57,
+            "ops_per_sec": 2138.697,
+            "recall": null,
+            "total_seconds": 0.023,
+            "peak_memory_mb": 52,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache-warm",
+            "size": 100000,
+            "operation": "search",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 0
+            },
+            "samples": 17,
+            "mean_ms": 921.945,
+            "p50_ms": 904.205,
+            "p95_ms": 1031.401,
+            "p99_ms": 1051.566,
+            "min_ms": 881.353,
+            "max_ms": 1056.607,
+            "ops_per_sec": 1.085,
+            "recall": 1,
+            "total_seconds": 15.672,
+            "peak_memory_mb": 64.5,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 17
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache-warm",
+            "size": 100000,
+            "operation": "filtered",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 0
+            },
+            "samples": 63,
+            "mean_ms": 241.217,
+            "p50_ms": 237.492,
+            "p95_ms": 290.895,
+            "p99_ms": 304.923,
+            "min_ms": 220.408,
+            "max_ms": 310.211,
+            "ops_per_sec": 4.146,
+            "recall": 1,
+            "total_seconds": 15.196,
+            "peak_memory_mb": 68,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 63
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache-warm",
+            "size": 100000,
+            "operation": "similar",
+            "k": 10,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 0
+            },
+            "samples": 17,
+            "mean_ms": 904.66,
+            "p50_ms": 899.645,
+            "p95_ms": 969.782,
+            "p99_ms": 1029.819,
+            "min_ms": 860.527,
+            "max_ms": 1044.829,
+            "ops_per_sec": 1.105,
+            "recall": 1,
+            "total_seconds": 15.379,
+            "peak_memory_mb": 66.5,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10,
+                "recall_samples": 17
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache-warm",
+            "size": 100000,
+            "operation": "lookup",
+            "k": null,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 0
+            },
+            "samples": 100,
+            "mean_ms": 0.071,
+            "p50_ms": 0.065,
+            "p95_ms": 0.121,
+            "p99_ms": 0.129,
+            "min_ms": 0.063,
+            "max_ms": 0.141,
+            "ops_per_sec": 14020.023,
+            "recall": null,
+            "total_seconds": 0.007,
+            "peak_memory_mb": 52,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "php-cache-warm",
+            "size": 100000,
+            "operation": "insert",
+            "k": null,
+            "params": {
+                "clusters": 0,
+                "flush_cache": 0
+            },
+            "samples": 50,
+            "mean_ms": 0.503,
+            "p50_ms": 0.489,
+            "p95_ms": 0.585,
+            "p99_ms": 0.849,
+            "min_ms": 0.42,
+            "max_ms": 1.077,
+            "ops_per_sec": 1987.184,
+            "recall": null,
+            "total_seconds": 0.025,
+            "peak_memory_mb": 52,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": false,
+                    "sqlite_extension": false,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                },
+                "warmup": 10
+            }
+        }
+    ]
+}

@@ -1,0 +1,200 @@
+{
+    "run": {
+        "id": 50,
+        "command": "php artisan bench:load vectorlite --batch=1000 --variant=cluster-ext '--label=v1.1.0 default layout'",
+        "label": "v1.1.0 default layout",
+        "status": "done",
+        "started_at": "2026-12-17T18:36:34+00:00",
+        "finished_at": "2026-12-17T18:36:54+00:00"
+    },
+    "environment": {
+        "php": "8.5.7",
+        "laravel": "13.45.0",
+        "vector_lite": "v1.1.0",
+        "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+        "cpu": "AMD Ryzen AI 9 HX 370 w/ Radeon 890M",
+        "cpu_cores": 24,
+        "memory": "30.9 GB",
+        "ffi_extension": true,
+        "embedding_model": "text-embedding-nomic-embed-text-v1.5",
+        "dimensions": 768,
+        "dataset": "AG News",
+        "git": null
+    },
+    "results": [
+        {
+            "backend": "vectorlite",
+            "variant": "bulk",
+            "size": 1000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 1000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 11054.801,
+            "recall": null,
+            "total_seconds": 0.09,
+            "peak_memory_mb": 48,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": true,
+                    "sqlite_extension": true,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                }
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "cluster",
+            "size": 1000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 0.037,
+            "peak_memory_mb": 48,
+            "extra": {
+                "name": "vector-lite clusters (64 dims)",
+                "clusters": 3,
+                "clusters_size": 500,
+                "clustering_dimensions": 64
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "bulk",
+            "size": 10000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 10000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 10697.298,
+            "recall": null,
+            "total_seconds": 0.935,
+            "peak_memory_mb": 48,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": true,
+                    "sqlite_extension": true,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                }
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "cluster",
+            "size": 10000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 0.3,
+            "peak_memory_mb": 48,
+            "extra": {
+                "name": "vector-lite clusters (64 dims)",
+                "clusters": 30,
+                "clusters_size": 500,
+                "clustering_dimensions": 64
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "bulk",
+            "size": 100000,
+            "operation": "load",
+            "k": null,
+            "params": {
+                "batch": 1000
+            },
+            "samples": 100000,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": 8083.572,
+            "recall": null,
+            "total_seconds": 12.371,
+            "peak_memory_mb": 48,
+            "extra": {
+                "store": {
+                    "vector_lite": "v1.1.0",
+                    "sqlite": "3.46.1",
+                    "php": "8.5.7",
+                    "ffi": true,
+                    "sqlite_extension": true,
+                    "cached_cosim": true,
+                    "clusters_size": 500,
+                    "clustering_dimensions": 64
+                }
+            }
+        },
+        {
+            "backend": "vectorlite",
+            "variant": "cluster",
+            "size": 100000,
+            "operation": "index",
+            "k": null,
+            "params": null,
+            "samples": 1,
+            "mean_ms": null,
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "min_ms": null,
+            "max_ms": null,
+            "ops_per_sec": null,
+            "recall": null,
+            "total_seconds": 3.709,
+            "peak_memory_mb": 48,
+            "extra": {
+                "name": "vector-lite clusters (64 dims)",
+                "clusters": 343,
+                "clusters_size": 500,
+                "clustering_dimensions": 64
+            }
+        }
+    ]
+}
