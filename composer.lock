@@ -6116,16 +6116,16 @@
         },
         {
             "name": "thakladd/vector-lite",
-            "version": "v1.0.0",
+            "version": "v1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ThaKladd/vector-lite.git",
-                "reference": "917dc6eb2041970e4c482457fa4bb7e1b6f50193"
+                "reference": "969c9a889127ce2be5fcc3e20b37cce73cc478c9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ThaKladd/vector-lite/zipball/917dc6eb2041970e4c482457fa4bb7e1b6f50193",
-                "reference": "917dc6eb2041970e4c482457fa4bb7e1b6f50193",
+                "url": "https://api.github.com/repos/ThaKladd/vector-lite/zipball/969c9a889127ce2be5fcc3e20b37cce73cc478c9",
+                "reference": "969c9a889127ce2be5fcc3e20b37cce73cc478c9",
                 "shasum": ""
             },
             "require": {
@@ -6189,7 +6189,7 @@
             ],
             "support": {
                 "issues": "https://github.com/ThaKladd/vector-lite/issues",
-                "source": "https://github.com/ThaKladd/vector-lite/tree/v1.0.0"
+                "source": "https://github.com/ThaKladd/vector-lite/tree/v1.1.0"
             },
             "funding": [
                 {
@@ -6197,8 +6197,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-07T17:42:54+00:00",
-            "published-time": "2026-12-07T17:46:16+00:00"
+            "time": "2026-12-17T18:24:11+00:00",
+            "published-time": "2026-12-17T18:24:16+00:00"
         },
         {
             "name": "tijsverkoyen/css-to-inline-styles",

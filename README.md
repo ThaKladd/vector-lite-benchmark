@@ -4,10 +4,11 @@ How fast is [vector-lite](https://github.com/ThaKladd/vector-lite), vector searc
 
 ## In short
 
-One machine, 768-dimension embeddings, k = 10, one query at a time, median (p50) latency. vector-lite 1.0 against pgvector 0.8, Milvus 3.0, Turso/libSQL and Pinecone serverless.
+One machine, 768-dimensional embeddings, k = 10, one query at a time. The [latest vector-lite comparison](#clustered-search-in-v110) measures v1.1.0 against v1.0.1. The other backends retain their published timings.
 
-- **The graph indexes are the fastest searches.** At 100k documents pgvector HNSW answers in **2.1 ms** and Milvus HNSW in **4.0 ms**, both at recall 0.97. Nothing else gets under 6 ms.
-- **The next group is close together, 6-10 ms:** Milvus IVF_FLAT (6.2 ms, 0.97), libSQL DiskANN (7.0 ms, 1.00), vector-lite clustered on full vectors (8.1 ms, 0.95), vector-lite clustered with its defaults (8.5 ms, 0.84) and pgvector IVFFlat (9.2 ms, 0.97). vector-lite's default settings give the lowest recall of the group.
+- **First search with full centroids.** At 100k documents the new code cut latency by **31% with FFI** (12.63 → 8.67 ms) and **47% without FFI** (15.44 → 8.16 ms). Recall held at 95.2% in the 100-query comparison.
+- **Graph indexes lead at high recall.** At 100k, pgvector HNSW answers in **2.1 ms** and Milvus HNSW in **4.0 ms**, both at recall 0.97.
+- **Warm clustered search** on the new vector-lite build with FFI took 8.00 ms with full centroids (95.2% recall) and 7.66 ms at the default 64 dimensions (83.5%). Milvus IVF_FLAT took 6.2 ms (97%), libSQL DiskANN 7.0 ms (100%) and pgvector IVFFlat 9.2 ms (97%).
 - **Exact (brute-force) search** takes 36 ms in Milvus, 69 ms in vector-lite, 147 ms in libSQL and 160 ms in pgvector at 100k. At 10k documents the exact searches take 7.6-38 ms (vector-lite's plain-PHP mode: 87 ms).
 - **Lookups and inserts are fastest in vector-lite** (0.07 ms and 0.1-0.9 ms at 100k), largely because it runs inside the PHP process while every other backend is a network call, even locally.
 - **Pinecone** is ~110 ms per search at every size: the round trip from Europe to aws us-east-1, not the search.
@@ -15,9 +16,82 @@ One machine, 768-dimension embeddings, k = 10, one query at a time, median (p50)
 
 What this does *not* measure: concurrent clients, server memory, and corpora above 100k (see [What this benchmark does not show](#what-this-benchmark-does-not-show)).
 
+## Clustered search in v1.1.0
+
+On 17 December 2026 we compared [v1.0.1](https://github.com/ThaKladd/vector-lite/tree/v1.0.1) with [v1.1.0](https://github.com/ThaKladd/vector-lite/tree/v1.1.0). Both builds searched the same 100,000 AG News documents with SQLite’s native `COSIM` function. **Recall@10 was unchanged** in every paired comparison.
+
+The largest saving comes on the first search that needs full 768-dimensional centroids. With FFI, the loader now joins the packed centroids once per dimension group. Without FFI, SQLite ranks the centroids directly, so PHP can skip loading and unpacking them.
+
+### Search latency before and after
+
+Times are in milliseconds. **Reset** clears only the in-process centroid index before each search. The database pages, SQLite connection and application stay warm. **Warm** reuses the index across searches. Negative changes mean less time per search.
+
+| Centroid dimensions | FFI | Reset, before → after | Change | Warm, before → after | Change | Recall@10 |
+| ---: | :---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | on | 9.38 → 8.61 | −8.1% | 7.79 → 7.66 | −1.7% | 83.5% |
+| 64 | off | 10.10 → 8.44 | −16.4% | 8.70 → 8.71 | +0.1% | 83.5% |
+| 256 | on | 11.00 → 10.26 | −6.8% | 9.43 → 9.42 | −0.1% | 92.7% |
+| 256 | off | 13.81 → 11.89 | −13.9% | 11.96 → 11.87 | −0.8% | 92.7% |
+| 768 | on | 12.63 → 8.67 | −31.3% | 7.69 → 8.00 | +4.0% | 95.2% |
+| 768 | off | 15.44 → 8.16 | −47.1% | 10.10 → 7.97 | −21.1% | 95.2% |
+
+The default 64-dimensional layout searches 19 of 343 clusters. The 256-dimensional layout searches 19 of 354, and the full layout searches 20 of 378. The index is small at 64 dimensions, so loading it accounts for less of a search. With full centroids and a warm index, latency fell 21% without FFI and rose 4.0% with FFI. The warm FFI timings overlapped between builds.
+
+**Fewer clusters trade recall for speed.** With full centroids, FFI and a warm index, searching 8 clusters took 3.63 ms at 88.4% recall. Searching 12 took 6.07 ms at 92.7%. Both are separate tuning runs on the new build. The paired measurements above keep the search settings fixed.
+
+### Tuning on all 1,000 held-out queries
+
+On the new build with FFI, searching **8 full clusters** instead of the reduced default took about half the time and recovered **6.32 percentage points more** of the exact top ten. This gain comes from switching the layout and cluster count. Changing the layout requires reclustering. At almost the same latency as the reduced default, searching 20 full clusters recovered 96.08%.
+
+| Centroid dimensions | Clusters searched | p50 | p95 | Recall@10 |
+| ---: | ---: | ---: | ---: | ---: |
+| 64 | 19 | 7.98 ms | 10.05 ms | 84.42% |
+| 256 | 19 | 9.75 ms | 12.48 ms | 93.90% |
+| 768 | 8 | 4.03 ms | 4.91 ms | 90.74% |
+| 768 | 12 | 5.30 ms | 6.91 ms | 93.65% |
+| 768 | 20 | 7.99 ms | 9.44 ms | 96.08% |
+
+Each setting ran once with database pages warmed and all 1,000 queries timed, including the first index load. For eight full clusters, recall rose from 88.4% on the first 100 queries to 90.74% across all 1,000. The larger sample gives a better basis for choosing the count on this corpus.
+
+<details>
+<summary>Current build across corpus sizes and operations</summary>
+
+One additional warm run with FFI, the SQLite extension and the automatic cluster count. Each cell gives p50 in milliseconds, with recall@10 in parentheses for searches. The worker measured 100 operations per cell and 50 for inserts.
+
+| Documents | Centroid dimensions | Search | Filtered | Similar | Lookup | Insert |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1,000 | 64 | 0.89 (0.907) | 0.52 (0.919) | 1.01 (0.907) | 0.06 | 0.27 |
+| 10,000 | 64 | 2.23 (0.847) | 2.10 (0.830) | 2.34 (0.887) | 0.06 | 0.25 |
+| 10,000 | 256 | 2.71 (0.926) | 3.12 (0.937) | 2.78 (0.947) | 0.06 | 0.36 |
+| 10,000 | 768 | 2.22 (0.961) | 2.16 (0.949) | 2.35 (0.950) | 0.06 | 0.26 |
+| 100,000 | 64 | 8.60 (0.835) | 8.19 (0.830) | 9.45 (0.847) | 0.07 | 0.42 |
+| 100,000 | 256 | 10.78 (0.927) | 10.16 (0.926) | 10.45 (0.937) | 0.06 | 0.29 |
+| 100,000 | 768 | 7.66 (0.952) | 7.59 (0.955) | 8.45 (0.964) | 0.06 | 0.26 |
+
+</details>
+
+<details>
+<summary>How to reproduce the comparison</summary>
+
+The [per-run data](results/2026-12-17-vector-lite-clusters.csv) includes p50, p95, p99, recall and PHP peak memory. We used this repository at `3f2bb0d`, PHP 8.5.7, Laravel 13.45.0 and SQLite 3.46.1 on an AMD Ryzen AI 9 HX 370. In the CSV, `before` is the package source at `5595198`, identical to v1.0.1, and `after` is the source released as v1.1.0. Each worker read a copy of the same prebuilt database, warmed it with 10 queries, then timed the first 100 held-out queries with k = 10. The benchmark uses the saved exact pgvector neighbours for recall.
+
+Run the standard warm search and the two optional cluster counts with each package build.
+
+```bash
+ddev artisan bench:run --backend=vectorlite --size=100000 --ops=search --variant=cluster-ext,cluster-ext-d256,cluster-ext-full
+ddev artisan bench:run --backend=vectorlite --size=100000 --ops=search --variant=cluster-ext-full --sweep=clusters:8,12
+# Repeat both commands with --queries=1000 --warmup=0 for the tuning table.
+```
+
+For the FFI-off cases, set `VECTOR_LITE_FFI_ENABLED` to `false` in the selected variants in `config/benchmark.php` and leave `VECTOR_LITE_SQLITE_EXTENSION` enabled. Variant settings override `.env`. For the reset cases, add `\ThaKladd\VectorLite\Support\ClusterIndex::reset()` to `VectorLiteStore::afterOperation()` in a temporary copy. This puts the reset outside the timer, including after the last warmup. The usual `flushMemoryCache()` clears the similarity cache only.
+
+Each paired cell is the median of four worker p50s per build. The first group ran the old, new, new and old builds in order. The second ran new, old, old and new, reversing the order of layouts, FFI settings and index states too. Run 5 in the CSV contains the separate tuning and multi-operation runs. Run 10 covers all 1,000 queries without reserving any for warmup and supplies the tuning table. Changes use unrounded medians. The [released-version tables](#results) and screenshots below keep their original v1.0.0 measurements for comparison with the other backends.
+
+</details>
+
 ## The results in pictures
 
-All at 100,000 documents unless the chart says otherwise; screenshots of the site's Results page. Every backend and variant that was run is shown, the slow ones included. Colour is the backend; vector-lite has more bars because it has more variants (PHP, FFI, C in SQLite, clustered or not).
+These screenshots show the original cross-backend run with vector-lite v1.0.0. They cover 100,000 documents unless labelled otherwise. Colours identify the backend.
 
 **Fastest search per backend that finds at least 9 of the 10 true neighbours (recall ≥ 0.9):**
 
@@ -50,6 +124,8 @@ All at 100,000 documents unless the chart says otherwise; screenshots of the sit
 ![Load and index build times at 100k](docs/images/load-100k.png)
 
 ## What the results mean
+
+This section interprets the original v1.0.0 comparison. See the [December 17 rerun](#clustered-search-in-v110) for the current cluster timings.
 
 ### How to read the numbers
 
@@ -331,7 +407,7 @@ Caveats: everything except Pinecone runs on one machine (WSL2 / Docker Desktop h
 
 ## Findings along the way
 
-- vector-lite 1.0 routes a search to clusters by comparing 64-dim random projections of the vectors by default. On these embeddings that costs recall: at 100k and the default √n clusters, 0.84 with 64 dims, 0.93 with 256 and 0.95 with the full 768, all at 8-10 ms. Clustering on the full vectors was also faster to load (no reduction).
+- The new 100k run recovered 83.5% of the exact top ten with 64-dimensional centroids, 92.7% with 256 and 95.2% with full vectors. At 12 full clusters the measured recall matched the 256-dimensional default at 6.07 ms. See [the comparison](#clustered-search-in-v110) for the effect of index reuse.
 - Cold caches: at 100k, pgvector HNSW measured 85 ms per search and DiskANN 162 ms when the index was still on disk, against 1.9 ms and 6.3 ms once it was in memory. Every store now reads its table and index once (`pg_prewarm` for Postgres) before measuring, then runs 10 unmeasured warm-up operations.
 - pgvector at 10k: the planner ignored both vector indexes and scanned the table (37 ms instead of 2.3 ms). 768-dim vectors are stored out of line (TOAST), so the heap looks small and a sequential scan looks cheap; at 100k the estimate flips and the index is used. The `hnsw`/`ivfflat` variants run with `SET enable_seqscan = off`; an application on a small-to-medium table should check `EXPLAIN` for the same thing.
 - libSQL's DiskANN index with default settings stores full float32 neighbour vectors in every node: ~45-65 ms per indexed row even at 1,000 rows, and gigabytes of replication log. Compressed neighbours make it 5-10× faster.
